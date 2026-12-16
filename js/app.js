@@ -1,5 +1,6 @@
 import {
   SHOP_INFO,
+  MENU_CATEGORIES,
   MENU_ITEMS,
   WEATHER_THEMES,
   COOKIE_FORTUNES,
@@ -18,6 +19,8 @@ const THEME_META_COLORS = {
   snowy: "#E7EEF6",
   sunset: "#261B16",
 };
+
+const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
 
 const state = {
   liveWeather: null,
@@ -107,19 +110,16 @@ function applyTheme(themeId) {
   const theme = WEATHER_THEMES[themeId] || WEATHER_THEMES.sunny;
   state.activeThemeId = theme.id;
 
-  // HTML 테마 속성 & 모바일 상단바 색상 변경
   document.documentElement.dataset.weather = theme.id;
   const themeMeta = document.getElementById("theme-color-meta");
   if (themeMeta) {
     themeMeta.setAttribute("content", THEME_META_COLORS[theme.id] || "#F7EFE2");
   }
 
-  // 캔버스 대기 효과 업데이트
   if (atmosphere) {
     atmosphere.setTheme(theme.id);
   }
 
-  // 날씨 섹션 카피 & 실시간 수치 반영
   setText("weather-headline", theme.headline);
   setText("weather-subcopy", theme.subcopy);
   setText("weather-ambient-note", theme.ambientNote);
@@ -184,14 +184,14 @@ function renderDailyRecommendation(themeId) {
   setText("recommend-section-title", theme.recommendTitle);
   setText("recommend-reason", theme.recommendReason);
 
-  // 메인 추천 카드 바인딩
   const pImg = document.getElementById("primary-pick-img");
   if (pImg) {
-    pImg.src = primary.image;
+    pImg.src = primary.image || "./assets/hero-bakery.jpg";
     pImg.alt = `${primary.name} - 방앗간쿠키집 오늘의 추천`;
   }
   setText("primary-pick-badge", `${theme.icon} 오늘의 1순위 추천`);
   setText("primary-pick-category", primary.categoryLabel);
+  setText("primary-pick-price", primary.priceText);
   setText("primary-pick-name", primary.name);
   setText("primary-pick-en", primary.english);
   setText("primary-pick-story", primary.story);
@@ -199,13 +199,13 @@ function renderDailyRecommendation(themeId) {
   setText("primary-pick-tip", primary.bakerTip);
   renderTasteMeters(document.getElementById("primary-taste-meters"), primary.notes);
 
-  // 짝꿍 추천 카드 바인딩
   const sImg = document.getElementById("secondary-pick-img");
   if (sImg) {
-    sImg.src = secondary.image;
+    sImg.src = secondary.image || "./assets/hero-bakery.jpg";
     sImg.alt = `${secondary.name} - 짝꿍 추천 메뉴`;
   }
-  setText("secondary-pick-badge", secondary.badge);
+  setText("secondary-pick-badge", secondary.badge || "짝꿍 추천");
+  setText("secondary-pick-price", secondary.priceText);
   setText("secondary-pick-name", secondary.name);
   setText("secondary-pick-desc", secondary.shortDesc);
 
@@ -238,7 +238,7 @@ function bindFortuneTicket() {
 
     output.innerHTML = `<strong>“${picked.title}”</strong><br/>${picked.message}`;
     chip.classList.remove("hidden");
-    chip.innerHTML = `✨ 오늘의 쿠키 처방: <strong>${menu.name}</strong> <span style="opacity:.75">(${menu.pairing})</span>`;
+    chip.innerHTML = `✨ 오늘의 쿠키 처방: <strong>${menu.name} (${menu.priceText})</strong> <span style="opacity:.75">· ${menu.pairing}</span>`;
     chip.style.cursor = "pointer";
     chip.onclick = () => openMenuModal(menu.id);
     btn.innerHTML = `<span aria-hidden="true">↻</span><span>다른 쿠키 한 입 더 뽑기</span>`;
@@ -265,40 +265,54 @@ function renderMenuGrid(filter) {
   const grid = document.getElementById("menu-grid");
   if (!grid) return;
 
-  const list = filter === "all" ? MENU_ITEMS : MENU_ITEMS.filter((item) => item.category === filter);
-  grid.innerHTML = list
-    .map((item) => {
-      const isTodayPick = item.id === state.primaryPickId;
-      const tagHtml = isTodayPick
-        ? `<span class="menu-row-tag is-today">오늘 추천</span>`
-        : `<span class="menu-row-tag">${item.badge}</span>`;
+  const categoriesToRender =
+    filter === "all" ? MENU_CATEGORIES : MENU_CATEGORIES.filter((cat) => cat.id === filter);
+
+  grid.classList.toggle("is-single", filter !== "all");
+
+  grid.innerHTML = categoriesToRender
+    .map((cat) => {
+      const items = MENU_ITEMS.filter((item) => item.category === cat.id);
+      const rowsHtml = items
+        .map((item) => {
+          const isToday = item.id === state.primaryPickId;
+          const badgeHtml = isToday
+            ? `<span class="price-item-badge is-today">오늘 추천</span>`
+            : item.badge
+              ? `<span class="price-item-badge">${item.badge}</span>`
+              : "";
+
+          return `
+            <button type="button" class="price-item-row" data-menu-id="${item.id}">
+              <span class="price-item-main">
+                <span class="price-item-title-line">
+                  <span class="price-item-name">${item.name}</span>
+                  ${badgeHtml}
+                </span>
+                <p class="price-item-sub">${item.shortDesc}</p>
+              </span>
+              <span class="price-item-val">${item.priceText}</span>
+            </button>
+          `;
+        })
+        .join("");
 
       return `
-        <article class="menu-row" data-menu-id="${item.id}" role="button" tabindex="0">
-          <img class="menu-row-thumb" src="${item.image}" alt="${item.name}" loading="lazy" />
-          <div class="menu-row-info">
-            <div class="menu-row-top">
-              <h3 class="menu-row-title">${item.name}</h3>
-              <span class="menu-row-cat">${item.categoryLabel}</span>
-              ${tagHtml}
-            </div>
-            <p class="menu-row-desc">${item.shortDesc}</p>
+        <section class="price-group-card" aria-label="${cat.label}">
+          <div class="price-group-head">
+            <h3>${cat.label}</h3>
+            <span class="price-group-sub">${cat.sub}</span>
           </div>
-          <span class="menu-row-arrow" aria-hidden="true">›</span>
-        </article>
+          <div class="price-item-list">
+            ${rowsHtml}
+          </div>
+        </section>
       `;
     })
     .join("");
 
-  grid.querySelectorAll(".menu-row").forEach((row) => {
-    const id = row.dataset.menuId;
-    row.addEventListener("click", () => openMenuModal(id));
-    row.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openMenuModal(id);
-      }
-    });
+  grid.querySelectorAll(".price-item-row").forEach((row) => {
+    row.addEventListener("click", () => openMenuModal(row.dataset.menuId));
   });
 }
 
@@ -307,13 +321,22 @@ function openMenuModal(menuId) {
   const modal = document.getElementById("menu-modal");
   if (!item || !modal) return;
 
+  const mediaWrap = document.getElementById("modal-menu-media");
   const img = document.getElementById("modal-menu-img");
-  if (img) {
-    img.src = item.image;
-    img.alt = item.name;
+  if (mediaWrap && img) {
+    if (item.image) {
+      mediaWrap.classList.remove("hidden");
+      img.src = item.image;
+      img.alt = item.name;
+    } else {
+      mediaWrap.classList.add("hidden");
+      img.src = "";
+      img.alt = "";
+    }
   }
-  setText("modal-menu-badge", item.badge);
+  setText("modal-menu-badge", item.badge || item.categoryLabel);
   setText("modal-menu-category", item.categoryLabel);
+  setText("modal-menu-price", item.priceText);
   setText("modal-menu-title", item.name);
   setText("modal-menu-en", item.english);
   setText("modal-menu-story", item.story);
@@ -325,8 +348,6 @@ function openMenuModal(menuId) {
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
 }
-
-const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
 
 function getDefaultSiteUrl() {
   if (

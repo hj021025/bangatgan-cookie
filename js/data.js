@@ -1,4 +1,4 @@
-// 방앗간쿠키집 (성남시 수정구 고등동) 데이터 및 날씨·요일별 추천 로직
+// 방앗간쿠키집 (성남시 수정구 고등동) 매장 정보, 전체 메뉴(14종) 및 날씨·요일별 추천 로직
 
 export const SHOP_INFO = {
   name: "방앗간쿠키집",
@@ -25,108 +25,269 @@ export const SHOP_INFO = {
   },
 };
 
+export const MENU_CATEGORIES = [
+  { id: "financier", label: "휘낭시에", sub: "FINANCIER" },
+  { id: "cookie", label: "사브레 · 쿠키", sub: "SABLÉ & COOKIE" },
+  { id: "cake", label: "구움과자 · 케이크", sub: "BAKED & CAKE" },
+];
+
 export const MENU_ITEMS = [
+  // 휘낭시에류 (6종)
   {
     id: "perilla-financier",
     name: "들깨 휘낭시에",
     english: "Perilla Seed Financier",
+    price: 3000,
+    priceText: "3,000원",
     category: "financier",
     categoryLabel: "휘낭시에",
-    badge: "SIGNATURE",
+    badge: "대표 · 추천",
     image: "./assets/perilla-financier.jpg",
-    shortDesc: "갓 볶은 국산 들깨의 진한 고소함과 태운 버터가 어우러진 방앗간의 대표 메뉴",
+    shortDesc: "들깨의 진한 고소함과 버터 풍미가 어우러진 방앗간의 대표 메뉴",
     story:
-      "방앗간이라는 이름처럼 곡물 본연의 향을 가장 잘 담아낸 시그니처 휘낭시에입니다. 겉면은 바삭하게 캐러멜라이징되고, 한 입 베어 물면 고소한 들깨 향이 입안 가득 퍼집니다.",
-    pairing: "따뜻한 아메리카노 · 고소한 보리차",
-    allergens: "밀, 달걀, 우유, 아몬드, 들깨",
+      "방앗간이라는 상호처럼 곡물 본연의 고소한 향을 담아낸 대표 휘낭시에입니다. 첫 방문이라면 가장 먼저 추천해 드리는 메뉴예요.",
+    pairing: "따뜻한 아메리카노 · 보리차",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류·들깨 등)",
     notes: { nutty: 5, sweet: 3, crisp: 4 },
-    bestWeathers: ["cloudy", "snowy", "sunny"],
-    bakerTip: "살짝 데워 드시거나 상온에서 천천히 음미하시면 들깨 향이 두 배로 살아나요.",
-  },
-  {
-    id: "black-sesame-sable",
-    name: "흑임자 사브레",
-    english: "Black Sesame Sablé",
-    category: "cookie",
-    categoryLabel: "사브레 · 쿠키",
-    badge: "BEST",
-    image: "./assets/black-sesame-sable.jpg",
-    shortDesc: "진하게 갈아 넣은 흑임자와 발효버터가 입안에서 사르르 부서지는 두툼한 수제 쿠키",
-    story:
-      "설탕의 단맛은 덜어내고 흑임자 특유의 묵직한 고소함을 꽉 채워 구웠습니다. 테두리에 얇게 감싼 설탕 결정이 톡톡 씹히며 기분 좋은 식감을 더합니다.",
-    pairing: "차가운 우유 · 따뜻한 라떼 · 호지차",
-    allergens: "밀, 달걀, 우유, 아몬드, 참깨(흑임자)",
-    notes: { nutty: 5, sweet: 2, crisp: 5 },
-    bestWeathers: ["cloudy", "snowy", "sunset"],
-    bakerTip: "어른들 선물이나 커피와 곁들이는 오후 간식으로 가장 많이 찾으시는 쿠키예요.",
-  },
-  {
-    id: "salty-choco-financier",
-    name: "솔티초코 휘낭시에",
-    english: "Salty Dark Choco Financier",
-    category: "financier",
-    categoryLabel: "휘낭시에",
-    badge: "RAINY PICK",
-    image: "./assets/salty-choco-financier.jpg",
-    shortDesc: "묵직한 다크 초콜릿의 깊은 달콤함 위에 말돈 소금으로 완성한 완벽한 단짠",
-    story:
-      "풍부한 카카오 풍미를 지닌 다크 초콜릿 반죽을 촉촉하게 구워내고, 마지막에 크리스탈 소금을 살짝 올려 입안에서 깔끔하게 떨어지는 단짠 밸런스를 맞췄습니다.",
-    pairing: "드립 커피 · 따뜻한 아메리카노 · 얼그레이",
-    allergens: "밀, 달걀, 우유, 아몬드, 대두",
-    notes: { nutty: 3, sweet: 5, crisp: 4 },
-    bestWeathers: ["rainy", "sunset", "snowy"],
-    bakerTip: "비 오는 날이나 당이 떨어지는 오후, 한 입만 먹어도 기분이 확 풀리는 맛이에요.",
-  },
-  {
-    id: "matcha-sable",
-    name: "말차 사브레",
-    english: "Ceremonial Matcha Sablé",
-    category: "cookie",
-    categoryLabel: "사브레 · 쿠키",
-    badge: "SUNNY PICK",
-    image: "./assets/matcha-basque.jpg",
-    shortDesc: "쌉싸름하고 깊은 말차 향과 은은한 버터의 고소함이 기분 좋게 남는 바삭한 쿠키",
-    story:
-      "텁텁하지 않고 깔끔하게 떨어지는 고급 말차 파우더를 아낌없이 넣었습니다. 햇살 좋은 오후, 시원한 음료와 함께 먹으면 산뜻함이 배가 됩니다.",
-    pairing: "아이스 아메리카노 · 아이스 라떼 · 녹차",
-    allergens: "밀, 달걀, 우유, 아몬드",
-    notes: { nutty: 3, sweet: 3, crisp: 5 },
-    bestWeathers: ["sunny", "cloudy"],
-    bakerTip: "차갑게 식혀 드시면 말차 특유의 산뜻한 향과 바삭함이 더욱 또렷해져요.",
+    bakerTip: "상온에서 천천히 음미하시면 들깨의 고소한 향이 한층 살아납니다.",
   },
   {
     id: "plain-financier",
     name: "플레인 휘낭시에",
-    english: "Classic Brown Butter Financier",
+    english: "Plain Financier",
+    price: 2800,
+    priceText: "2,800원",
     category: "financier",
     categoryLabel: "휘낭시에",
-    badge: "CLASSIC",
+    badge: "기본",
     image: "./assets/hero-bakery.jpg",
-    shortDesc: "태운 발효버터의 진한 풍미에 집중한, 겉바속촉 정석 버터 휘낭시에",
+    shortDesc: "버터와 아몬드의 담백하고 정석적인 풍미를 즐길 수 있는 기본 휘낭시에",
     story:
-      "가장 기본이기에 재료와 온도에 가장 공을 들였습니다. 천천히 태운 뵈르 누아제트(브라운 버터)와 아몬드 파우더가 만들어내는 담백하고 우아한 맛입니다.",
-    pairing: "어떤 커피 · 홍차와도 완벽한 조화",
-    allergens: "밀, 달걀, 우유, 아몬드",
+      "가장 기본이기에 재료 본연의 고소함에 집중한 플레인 휘낭시에입니다. 어느 음료와 곁들여도 부담 없이 어울립니다.",
+    pairing: "아메리카노 · 라떼 · 홍차",
+    allergens: "매장 확인 권장 (밀·달걀·우유·아몬드 등)",
     notes: { nutty: 4, sweet: 3, crisp: 5 },
-    bestWeathers: ["sunny", "sunset", "cloudy"],
-    bakerTip: "처음 방문하신다면 들깨 휘낭시에와 함께 꼭 맛보시길 권해드리는 기본기 메뉴예요.",
+    bakerTip: "들깨 휘낭시에와 함께 기본 맛으로 담아 가시기 좋아요.",
+  },
+  {
+    id: "earlgrey-orange-financier",
+    name: "얼그레이 오렌지 휘낭시에",
+    english: "Earl Grey Orange Financier",
+    price: 3000,
+    priceText: "3,000원",
+    category: "financier",
+    categoryLabel: "휘낭시에",
+    badge: "",
+    image: "",
+    shortDesc: "향긋한 얼그레이 홍차와 상큼한 오렌지 향이 어우러진 메뉴",
+    story:
+      "은은한 베르가못 홍차 향에 산뜻한 오렌지 풍미가 더해져 기분 전환이 필요한 오후에 잘 어울리는 휘낭시에입니다.",
+    pairing: "아이스 아메리카노 · 얼그레이 티",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류 등)",
+    notes: { nutty: 3, sweet: 3, crisp: 4 },
+    bakerTip: "햇살 좋은 낮 시간에 산뜻한 티타임 간식으로 추천드려요.",
+  },
+  {
+    id: "coffee-pecan-financier",
+    name: "커피피칸 휘낭시에",
+    english: "Coffee Pecan Financier",
+    price: 3200,
+    priceText: "3,200원",
+    category: "financier",
+    categoryLabel: "휘낭시에",
+    badge: "",
+    image: "",
+    shortDesc: "은은한 커피 풍미와 고소하게 씹히는 피칸이 조화로운 휘낭시에",
+    story:
+      "커피 향과 견과류 피칸의 오독한 고소함이 만나 차분하고 묵직한 만족감을 주는 구움과자입니다.",
+    pairing: "따뜻한 우유 · 카페라떼",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류·피칸 등)",
+    notes: { nutty: 5, sweet: 3, crisp: 4 },
+    bakerTip: "달지 않고 고소한 디저트를 좋아하시는 분들께 특히 잘 맞아요.",
+  },
+  {
+    id: "matcha-macadamia-financier",
+    name: "말차 마카다미아 휘낭시에",
+    english: "Matcha Macadamia Financier",
+    price: 3300,
+    priceText: "3,300원",
+    category: "financier",
+    categoryLabel: "휘낭시에",
+    badge: "",
+    image: "",
+    shortDesc: "진한 말차 반죽에 부드럽고 고소한 마카다미아를 더한 메뉴",
+    story:
+      "쌉싸름한 말차와 크리미한 마카다미아 너트가 조화를 이루는 색다른 조합의 휘낭시에입니다.",
+    pairing: "아이스 아메리카노 · 우유",
+    allergens: "매장 확인 권장 (밀·달걀·우유·마카다미아 등)",
+    notes: { nutty: 4, sweet: 3, crisp: 4 },
+    bakerTip: "말차 특유의 깔끔한 뒷맛 덕분에 식후 디저트로 좋습니다.",
+  },
+  {
+    id: "salty-choco-financier",
+    name: "솔티초코 휘낭시에",
+    english: "Salty Chocolate Financier",
+    price: 3500,
+    priceText: "3,500원",
+    category: "financier",
+    categoryLabel: "휘낭시에",
+    badge: "인기",
+    image: "./assets/salty-choco-financier.jpg",
+    shortDesc: "진한 초콜릿의 달콤함과 짭조름한 소금이 어우러진 단짠 메뉴",
+    story:
+      "깊은 초콜릿 풍미에 소금의 짭조름함이 포인트로 들어가 질리지 않고 깔끔하게 즐길 수 있는 인기 휘낭시에입니다.",
+    pairing: "아메리카노 · 드립 커피",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류·대두 등)",
+    notes: { nutty: 3, sweet: 5, crisp: 4 },
+    bakerTip: "비 오는 날이나 당 충전이 필요한 오후에 가장 인기 있어요.",
+  },
+
+  // 사브레 및 쿠키류 (5종)
+  {
+    id: "black-sesame-sable",
+    name: "흑임자 사브레",
+    english: "Black Sesame Sablé",
+    price: 2200,
+    priceText: "2,200원",
+    category: "cookie",
+    categoryLabel: "사브레 · 쿠키",
+    badge: "대표",
+    image: "./assets/black-sesame-sable.jpg",
+    shortDesc: "진한 흑임자의 고소함과 바삭하게 부서지는 식감의 대표 쿠키",
+    story:
+      "고소한 흑임자 풍미를 꽉 담아 구워내어 남녀노소 누구나 좋아하고 선물용으로도 많이 찾는 대표 사브레입니다.",
+    pairing: "우유 · 카페라떼 · 호지차",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류·참깨 등)",
+    notes: { nutty: 5, sweet: 2, crisp: 5 },
+    bakerTip: "부담 없는 가격과 담백한 맛으로 여러 개씩 담아 가시는 손님이 많아요.",
+  },
+  {
+    id: "matcha-sable",
+    name: "말차 사브레",
+    english: "Matcha Sablé",
+    price: 2200,
+    priceText: "2,200원",
+    category: "cookie",
+    categoryLabel: "사브레 · 쿠키",
+    badge: "",
+    image: "./assets/matcha-basque.jpg",
+    shortDesc: "쌉싸름하고 깊은 말차 향이 기분 좋게 남는 바삭한 사브레",
+    story:
+      "과하지 않은 단맛과 산뜻한 말차 풍미가 조화를 이루는 바삭한 버터 사브레입니다.",
+    pairing: "아이스 라떼 · 아메리카노",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류 등)",
+    notes: { nutty: 3, sweet: 3, crisp: 5 },
+    bakerTip: "흑임자·바닐라빈 사브레와 세트로 구성하면 색감도 예쁘고 선물하기 좋아요.",
+  },
+  {
+    id: "vanillabean-sable",
+    name: "바닐라빈 사브레",
+    english: "Vanilla Bean Sablé",
+    price: 2200,
+    priceText: "2,200원",
+    category: "cookie",
+    categoryLabel: "사브레 · 쿠키",
+    badge: "",
+    image: "",
+    shortDesc: "향긋한 바닐라빈과 고소한 버터가 어우러진 클래식 사브레",
+    story:
+      "은은한 바닐라 향이 입안 가득 퍼지는 담백한 기본 사브레로, 아이들 간식으로도 잘 어울립니다.",
+    pairing: "따뜻한 우유 · 홍차 · 커피",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류 등)",
+    notes: { nutty: 4, sweet: 3, crisp: 5 },
+    bakerTip: "세 가지 사브레(흑임자·말차·바닐라빈)를 하나씩 맛보는 조합을 추천해요.",
+  },
+  {
+    id: "choco-macadamia-cookie",
+    name: "초코 마카다미아 쿠키",
+    english: "Choco Macadamia Cookie",
+    price: 4000,
+    priceText: "4,000원",
+    category: "cookie",
+    categoryLabel: "사브레 · 쿠키",
+    badge: "",
+    image: "",
+    shortDesc: "진한 초콜릿과 큼직한 마카다미아 식감이 살아있는 묵직한 쿠키",
+    story:
+      "달콤한 초콜릿과 고소한 마카다미아가 어우러져 한 개만 먹어도 든든한 만족감을 주는 수제 쿠키입니다.",
+    pairing: "아메리카노 · 차가운 우유",
+    allergens: "매장 확인 권장 (밀·달걀·우유·마카다미아·대두 등)",
+    notes: { nutty: 4, sweet: 5, crisp: 3 },
+    bakerTip: "당이 필요할 때 우유나 아메리카노와 함께 드시면 가장 맛있어요.",
+  },
+  {
+    id: "caramel-sand-cookie",
+    name: "수제 카라멜 샌드쿠키",
+    english: "Handmade Caramel Sand Cookie",
+    price: 3600,
+    priceText: "3,600원",
+    category: "cookie",
+    categoryLabel: "사브레 · 쿠키",
+    badge: "수제",
+    image: "",
+    shortDesc: "바삭한 쿠키 사이에 진한 수제 카라멜을 채워 넣은 샌드쿠키",
+    story:
+      "직접 만든 달콤하고 진한 카라멜의 풍미를 쿠키와 함께 즐길 수 있는 정성 가득한 메뉴입니다.",
+    pairing: "아메리카노 · 홍차",
+    allergens: "매장 확인 권장 (밀·달걀·우유·견과류 등)",
+    notes: { nutty: 4, sweet: 5, crisp: 4 },
+    bakerTip: "선물용 박스에 한두 개 함께 넣으면 구성감이 한결 풍성해져요.",
+  },
+
+  // 기타 구움과자 및 케이크 (3종)
+  {
+    id: "brownie",
+    name: "브라우니",
+    english: "Chocolate Brownie",
+    price: 4000,
+    priceText: "4,000원",
+    category: "cake",
+    categoryLabel: "구움과자 · 케이크",
+    badge: "",
+    image: "",
+    shortDesc: "진하고 꾸덕한 초콜릿의 풍미를 가득 담은 브라우니",
+    story:
+      "진한 카카오의 묵직한 달콤함을 제대로 느끼고 싶을 때 선택하기 좋은 꾸덕한 브라우니입니다.",
+    pairing: "따뜻한 아메리카노 · 우유",
+    allergens: "매장 확인 권장 (밀·달걀·우유·대두 등)",
+    notes: { nutty: 2, sweet: 5, crisp: 2 },
+    bakerTip: "조금씩 잘라 커피와 함께 천천히 즐겨보세요.",
+  },
+  {
+    id: "everything-florentin",
+    name: "에브리띵 플로랑탱",
+    english: "Everything Florentin",
+    price: 3500,
+    priceText: "3,500원",
+    category: "cake",
+    categoryLabel: "구움과자 · 케이크",
+    badge: "",
+    image: "",
+    shortDesc: "카라멜라이징한 견과류와 바삭한 식감이 어우러진 플로랑탱",
+    story:
+      "다양한 재료의 고소함과 바삭한 카라멜 식감을 한 번에 느낄 수 있는 매력적인 구움과자입니다.",
+    pairing: "드립 커피 · 아메리카노 · 차",
+    allergens: "매장 확인 권장 (밀·우유·견과류 등)",
+    notes: { nutty: 5, sweet: 4, crisp: 5 },
+    bakerTip: "바삭하고 고소한 식감을 좋아하시는 분께 특히 추천드려요.",
   },
   {
     id: "basque-cheesecake",
-    name: "바스크 치즈케이크",
-    english: "Caramelized Basque Cheesecake",
+    name: "바스크 치즈 케이크",
+    english: "Basque Cheesecake",
+    price: 6800,
+    priceText: "6,800원",
     category: "cake",
-    categoryLabel: "케이크",
-    badge: "LIMITED",
+    categoryLabel: "구움과자 · 케이크",
+    badge: "케이크",
     image: "./assets/matcha-basque.jpg",
-    shortDesc: "고온에서 짧게 구워 스모키한 겉면과 입안에서 녹아내리는 크리미한 속살",
+    shortDesc: "겉은 진하게 구워지고 속은 부드럽고 크리미한 바스크 치즈 케이크",
     story:
-      "진한 크림치즈의 부드러움과 캐러멜라이징된 윗면의 고소한 향이 어우러집니다. 소량 한정으로 구워내어 방문 전 인스타그램 라인업을 확인하시면 좋아요.",
-    pairing: "아메리카노 · 와인 · 루이보스 티",
-    allergens: "달걀, 우유",
+      "부드러운 크림치즈와 스모키한 캐러멜 향이 조화를 이루어 특별한 디저트가 필요할 때 찾기 좋은 메뉴입니다.",
+    pairing: "아메리카노 · 루이보스 티",
+    allergens: "매장 확인 권장 (달걀·우유 등)",
     notes: { nutty: 2, sweet: 4, crisp: 2 },
-    bestWeathers: ["rainy", "snowy", "sunset"],
-    bakerTip: "냉장 보관 후 드시기 10분 전쯤 꺼내두시면 가장 부드러운 크림 식감을 느낄 수 있어요.",
+    bakerTip: "냉장 보관 후 드시기 전 잠시 꺼내두시면 한층 부드럽게 드실 수 있어요.",
   },
 ];
 
@@ -141,8 +302,7 @@ export const WEATHER_THEMES = {
       "수정구 골목에 맑은 햇빛이 가득해요. 겉면이 바삭하게 구워진 쿠키 한 봉지와 시원한 커피가 잘 어울리는 오후입니다.",
     recommendTitle: "햇살 좋은 오늘의 추천",
     recommendReason: "맑은 날엔 산뜻하고 바삭한 식감과 고소한 버터 향이 가장 기분 좋게 어울려요.",
-    preferredIds: ["perilla-financier", "matcha-sable", "plain-financier"],
-    pairingDrink: "아이스 아메리카노 또는 고소한 라떼",
+    preferredIds: ["perilla-financier", "earlgrey-orange-financier", "matcha-sable", "plain-financier"],
     ambientNote: "오븐에서 갓 나온 버터 향이 창가의 햇살과 섞여 천천히 번지고 있어요.",
   },
   cloudy: {
@@ -152,11 +312,10 @@ export const WEATHER_THEMES = {
     icon: "☁️",
     headline: "구름이 낮게 깔린 포근한 수정구의 하루",
     subcopy:
-      "차분하고 부드러운 하늘 아래, 방앗간에서 고소하게 볶아낸 곡물 구움과자 향이 유독 따뜻하게 느껴지는 날이에요.",
+      "차분하고 부드러운 하늘 아래, 방앗간에서 고소하게 구워낸 곡물 구움과자 향이 유독 따뜻하게 느껴지는 날이에요.",
     recommendTitle: "포근한 흐린 날의 추천",
-    recommendReason: "차분한 날씨엔 입안을 꽉 채워주는 들깨와 흑임자의 깊은 고소함이 마음을 편하게 해줘요.",
-    preferredIds: ["black-sesame-sable", "perilla-financier", "plain-financier"],
-    pairingDrink: "따뜻한 카페라떼 또는 호지차",
+    recommendReason: "차분한 날씨엔 입안을 꽉 채워주는 흑임자·들깨·피칸의 깊은 고소함이 마음을 편하게 해줘요.",
+    preferredIds: ["black-sesame-sable", "perilla-financier", "coffee-pecan-financier", "everything-florentin"],
     ambientNote: "낮은 구름 덕분에 가게 안 오븐의 온기가 더 아늑하게 머무는 시간이에요.",
   },
   rainy: {
@@ -168,10 +327,9 @@ export const WEATHER_THEMES = {
     subcopy:
       "빗소리를 들으며 즐기는 진한 다크 초콜릿과 촉촉한 휘낭시에. 우산을 접고 잠시 들러 따뜻한 달콤함을 챙겨가세요.",
     recommendTitle: "비 오는 날의 위로 메뉴",
-    recommendReason: "습하고 차분한 빗소리엔 말돈 소금이 톡 터지는 진한 초코와 꾸덕한 치즈케이크가 제격이에요.",
-    preferredIds: ["salty-choco-financier", "basque-cheesecake", "black-sesame-sable"],
-    pairingDrink: "따뜻한 드립 커피 또는 얼그레이 티",
-    ambientNote: "비 오는 날엔 일부러 초콜릿과 버터 향이 더 진하게 느껴지도록 정성껏 구워냅니다.",
+    recommendReason: "비 오는 날엔 진한 솔티초코와 부드러운 치즈케이크·브라우니 같은 묵직한 달콤함이 제격이에요.",
+    preferredIds: ["salty-choco-financier", "basque-cheesecake", "brownie", "caramel-sand-cookie"],
+    ambientNote: "비 오는 날엔 초콜릿과 버터의 깊은 향이 더욱 진하게 느껴집니다.",
   },
   snowy: {
     id: "snowy",
@@ -182,9 +340,8 @@ export const WEATHER_THEMES = {
     subcopy:
       "차가운 겨울 공기 속에서도 방앗간 오븐 앞은 늘 따뜻합니다. 손끝을 녹여줄 고소한 휘낭시에와 달콤한 구움과자를 준비했어요.",
     recommendTitle: "눈 오는 날의 따뜻한 추천",
-    recommendReason: "하얀 눈이 내리는 날엔 구수한 들깨 향과 부드럽게 녹아내리는 치즈·흑임자가 가장 포근해요.",
-    preferredIds: ["perilla-financier", "basque-cheesecake", "black-sesame-sable"],
-    pairingDrink: "따뜻한 우유 또는 시나몬 라떼",
+    recommendReason: "하얀 눈이 내리는 날엔 구수한 들깨와 흑임자, 진한 카라멜·치즈케이크가 가장 포근해요.",
+    preferredIds: ["perilla-financier", "basque-cheesecake", "black-sesame-sable", "choco-macadamia-cookie"],
     ambientNote: "눈길 조심해서 오세요. 오븐의 온기를 고스란히 담아 정성스럽게 포장해 드릴게요.",
   },
   sunset: {
@@ -196,10 +353,9 @@ export const WEATHER_THEMES = {
     subcopy:
       "오늘 하루도 수고 많으셨어요. 집으로 돌아가는 길, 내일 아침 커피와 함께할 작은 구움과자 한 봉지는 어떠세요?",
     recommendTitle: "하루를 닫는 저녁의 추천",
-    recommendReason: "노을이 지는 시간엔 묵직한 단짠과 깊은 버터 여운이 하루의 피로를 부드럽게 녹여줘요.",
-    preferredIds: ["salty-choco-financier", "plain-financier", "black-sesame-sable"],
-    pairingDrink: "디카페인 커피 · 루이보스 티 · 따뜻한 우유",
-    ambientNote: "마감 전 남은 라인업은 인스타그램 스토리(@bangatgan_cookie)에서도 확인하실 수 있어요.",
+    recommendReason: "노을이 지는 시간엔 묵직한 단짠과 깊은 버터·견과류 여운이 하루의 피로를 녹여줘요.",
+    preferredIds: ["salty-choco-financier", "plain-financier", "black-sesame-sable", "coffee-pecan-financier"],
+    ambientNote: "마감 전 남은 라인업은 매장 방문 전 전화나 인스타그램으로 확인하시면 좋아요.",
   },
 };
 
@@ -213,27 +369,27 @@ export const COOKIE_FORTUNES = [
   {
     menuId: "black-sesame-sable",
     title: "차분함이 빛을 발하는 하루",
-    message: "서두르지 않아도 괜찮아요. 흑임자 사브레를 천천히 씹을수록 깊은 맛이 나듯, 오늘의 노력도 은은하게 빛날 거예요.",
+    message: "서두르지 않아도 괜찮아요. 흑임자 사브레를 천천히 음미할수록 깊은 맛이 나듯, 오늘의 노력도 은은하게 빛날 거예요.",
   },
   {
     menuId: "salty-choco-financier",
     title: "단짠처럼 완벽한 균형의 날",
-    message: "조금 짭조름한 순간이 있었다면 이제 달콤한 차례예요! 말돈 소금이 톡 터지는 솔티초코로 기분 좋은 반전을 만들어보세요.",
+    message: "조금 짭조름한 순간이 있었다면 이제 달콤한 차례예요! 솔티초코 휘낭시에로 기분 좋은 반전을 만들어보세요.",
   },
   {
-    menuId: "matcha-sable",
+    menuId: "earlgrey-orange-financier",
     title: "산뜻한 환기가 필요한 오후",
-    message: "머릿속이 조금 복잡하다면 잠시 창밖을 바라보세요. 쌉싸름하고 깔끔한 말차 사브레 한 입이 기분 좋은 쉼표가 되어줄 거예요.",
+    message: "머릿속이 조금 복잡하다면 잠시 창밖을 바라보세요. 향긋한 얼그레이 오렌지 휘낭시에가 기분 좋은 쉼표가 되어줄 거예요.",
   },
   {
-    menuId: "plain-financier",
-    title: "기본이 가장 아름다운 오늘",
-    message: "화려한 것보다 담백한 진심이 통하는 날입니다. 정석 버터 휘낭시에처럼 담백하고 따뜻한 대화를 나눠보세요.",
+    menuId: "caramel-sand-cookie",
+    title: "달콤한 기쁨이 채워지는 날",
+    message: "바삭한 쿠키 사이에 진한 카라멜이 채워지듯, 오늘 하루의 빈틈도 기분 좋은 소식으로 채워질 거예요.",
   },
   {
     menuId: "basque-cheesecake",
     title: "나에게 작은 상을 주는 날",
-    message: "오늘 유독 애쓴 당신에게 가장 부드러운 보상을 추천해요. 스모키하고 크리미한 바스크 치즈케이크로 달콤하게 쉬어가세요.",
+    message: "오늘 유독 애쓴 당신에게 가장 부드러운 보상을 추천해요. 바스크 치즈 케이크로 달콤하게 쉬어가세요.",
   },
 ];
 
@@ -241,25 +397,20 @@ export const COOKIE_FORTUNES = [
  * WMO 기상 코드 + 낮/밤 여부 + KST 시각을 방앗간 5가지 감성 테마로 변환
  */
 export function mapWmoToTheme(weatherCode, isDay, kstHour) {
-  // 눈 계열: 71, 73, 75, 77, 85, 86
   if ([71, 73, 75, 77, 85, 86].includes(weatherCode)) {
     return { themeId: "snowy", koDesc: "눈" };
   }
-  // 비 / 소나기 / 이슬비 / 뇌우 계열
   if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(weatherCode)) {
     const koDesc = weatherCode >= 95 ? "뇌우 · 비" : weatherCode >= 80 ? "소나기" : weatherCode >= 61 ? "비" : "이슬비";
     return { themeId: "rainy", koDesc };
   }
-  // 저녁/노을 시간대(17시 이후 혹은 야간)이면서 강수 없음
   if (isDay === 0 || kstHour >= 17 || kstHour < 6) {
     const koDesc = weatherCode === 0 ? "맑은 저녁" : weatherCode <= 2 ? "노을 · 구름 조금" : "흐린 저녁";
     return { themeId: "sunset", koDesc };
   }
-  // 맑음 / 대체로 맑음: 0, 1
   if (weatherCode === 0 || weatherCode === 1) {
     return { themeId: "sunny", koDesc: weatherCode === 0 ? "맑음" : "대체로 맑음" };
   }
-  // 구름 많음 / 흐림 / 안개: 2, 3, 45, 48
   const koDesc = weatherCode === 2 ? "구름 조금" : weatherCode === 3 ? "흐림" : "안개 · 흐림";
   return { themeId: "cloudy", koDesc };
 }
@@ -270,7 +421,6 @@ export function mapWmoToTheme(weatherCode, isDay, kstHour) {
 export function getDailyRecommendation(themeId, dateObj = new Date()) {
   const theme = WEATHER_THEMES[themeId] || WEATHER_THEMES.sunny;
   const kstParts = getKstDateParts(dateObj);
-  // 날짜 시드 (매일 자연스럽게 로테이션되되, 같은 날 같은 날씨면 일관성 유지)
   const daySeed = kstParts.year * 372 + kstParts.month * 31 + kstParts.day;
   const preferred = theme.preferredIds;
 
