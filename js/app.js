@@ -308,11 +308,16 @@ function openMenuModal(menuId) {
   document.body.style.overflow = "hidden";
 }
 
+const PUBLISHED_SITE_URL = "https://hj021025.github.io/bangatgan-cookie/";
+
 function getDefaultSiteUrl() {
-  if (location.protocol === "http:" || location.protocol === "https:") {
+  if (
+    (location.protocol === "http:" || location.protocol === "https:") &&
+    !isLocalPreviewUrl(location.href)
+  ) {
     return `${location.origin}${location.pathname}`;
   }
-  return "https://bangatgan-cookie.netlify.app/";
+  return PUBLISHED_SITE_URL;
 }
 
 function isLocalPreviewUrl(urlStr) {
