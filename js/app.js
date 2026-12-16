@@ -326,7 +326,7 @@ function openMenuModal(menuId) {
   document.body.style.overflow = "hidden";
 }
 
-const PUBLISHED_SITE_URL = "https://hj021025.github.io/bangatgan-cookie/";
+const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
 
 function getDefaultSiteUrl() {
   if (
