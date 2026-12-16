@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko" data-weather="sunny">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>방앗간쿠키집 · 성남시 수정구 수제 구움과자</title>
+  <meta name="description" content="성남시 수정구 고등동의 작은 수제 구움과자점 방앗간쿠키집. 오늘 수정구 날씨에 맞춘 추천 쿠키와 들깨 휘낭시에, 흑임자 사브레 라인업을 만나보세요." />
+  <meta name="theme-color" content="#F7EFE2" id="theme-color-meta" />
+  <meta property="og:title" content="방앗간쿠키집 · 성남시 수정구 수제 쿠키 &amp; 휘낭시에" />
+  <meta property="og:description" content="오늘 수정구 날씨에 맞춰 추천하는 방앗간의 고소한 수제 구움과자." />
+  <meta property="og:type" content="website" />
+
+  <!-- 한국어 감성 세리프(고운바탕) + 영문 에디토리얼(Cormorant Garamond) + 모던 본문(Pretendard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 실시간 성남시 수정구 날씨에 맞춰 변화하는 배경 캔버스 -->
+  <div class="atmosphere-backdrop" aria-hidden="true">
+    <div class="sky-layer"></div>
+    <canvas id="weather-canvas"></canvas>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- 상단 고정 헤더 -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="#top" class="brand-lockup" aria-label="방앗간쿠키집 홈">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+            <path d="M18 8.5V27.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M18 13C15.2 12.6 13.3 10.9 13 8.8C15.5 9.1 17.5 10.7 18 13Z" fill="currentColor" opacity="0.85"/>
+            <path d="M18 13C20.8 12.6 22.7 10.9 23 8.8C20.5 9.1 18.5 10.7 18 13Z" fill="currentColor" opacity="0.85"/>
+            <path d="M18 18.2C14.8 17.8 12.6 15.9 12.2 13.6C15.1 14 17.4 15.8 18 18.2Z" fill="currentColor" opacity="0.7"/>
+            <path d="M18 18.2C21.2 17.8 23.4 15.9 23.8 13.6C20.9 14 18.6 15.8 18 18.2Z" fill="currentColor" opacity="0.7"/>
+            <path d="M18 23.2C15.2 22.9 13.3 21.3 13 19.3C15.5 19.6 17.5 21.1 18 23.2Z" fill="currentColor" opacity="0.55"/>
+            <path d="M18 23.2C20.8 22.9 22.7 21.3 23 19.3C20.5 19.6 18.5 21.1 18 23.2Z" fill="currentColor" opacity="0.55"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-ko">방앗간쿠키집</strong>
+          <span class="brand-en">BANGATGAN COOKIE</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="빠른 메뉴">
+        <div class="live-weather-pill" id="header-weather-pill" title="성남시 수정구 실시간 기상 정보">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="header-weather-text">수정구 날씨 불러오는 중…</span>
+        </div>
+        <button type="button" class="btn-pill btn-qr-trigger" id="open-qr-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h1"></path>
+          </svg>
+          <span>QR 카드</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 히어로: 수정구 날씨를 배경으로 담은 간결한 인트로 -->
+    <section class="hero-section container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta-row">
+            <span class="eyebrow">SEONGNAM · SUJEONG-GU</span>
+            <span class="open-status-badge" id="shop-open-badge">확인 중</span>
+          </div>
+
+          <h1 class="hero-title" id="weather-headline">
+            햇살이 유리창 너머로<br />고소하게 스며드는 날
+          </h1>
+
+          <p class="hero-subcopy" id="weather-subcopy">
+            수정구 골목에 맑은 햇빛이 가득해요. 겉면이 바삭하게 구워진 쿠키 한 봉지와 시원한 커피가 잘 어울리는 오후입니다.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#today-pick" class="btn-primary">
+              <span>오늘의 추천 메뉴</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/bangatgan_cookie" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>@bangatgan_cookie</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-frame">
+            <div class="hero-arch">
+              <img src="./assets/hero-bakery.jpg" alt="방앗간쿠키집의 들깨 휘낭시에, 흑임자 사브레, 솔티초코 휘낭시에와 따뜻한 커피" id="hero-main-img" />
+            </div>
+            <figcaption class="hero-ambient-caption">
+              <span class="caption-label">TODAY'S OVEN NOTE</span>
+              <p id="weather-ambient-note">오븐에서 갓 나온 버터 향이 창가의 햇살과 섞여 천천히 번지고 있어요.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 1: 한눈에 보는 전체 메뉴판 (상단 배치) -->
+    <section class="section section-menu-top container" id="menu">
+      <div class="menu-board-shell">
+        <div class="menu-board-head">
+          <div>
+            <span class="eyebrow">MENU BOARD</span>
+            <h2 class="section-title">방앗간 전체 메뉴판</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="메뉴 카테고리 필터">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+            <button type="button" class="filter-tab" data-filter="financier" role="tab" aria-selected="false">휘낭시에</button>
+            <button type="button" class="filter-tab" data-filter="cookie" role="tab" aria-selected="false">사브레 · 쿠키</button>
+            <button type="button" class="filter-tab" data-filter="cake" role="tab" aria-selected="false">케이크</button>
+          </div>
+        </div>
+
+        <div class="menu-board-list" id="menu-grid"></div>
+
+        <div class="menu-board-footer">
+          <p>항목을 누르면 맛 프로필·추천 음료·알레르기 정보를 볼 수 있어요. 당일 품절 및 시즌 메뉴는 인스타그램에서 안내해 드립니다.</p>
+          <a href="https://www.instagram.com/bangatgan_cookie" target="_blank" rel="noopener noreferrer" class="text-link">
+            오늘 라인업 확인 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 오늘의 추천 메뉴 (날씨 + 요일 연동) -->
+    <section class="section container" id="today-pick">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" id="recommend-date-label">TODAY'S RECOMMENDATION</span>
+          <h2 class="section-title" id="recommend-section-title">햇살 좋은 오늘의 추천</h2>
+        </div>
+        <p class="section-desc" id="recommend-reason">
+          맑은 날엔 산뜻하고 바삭한 식감과 고소한 버터 향이 가장 기분 좋게 어울려요.
+        </p>
+      </div>
+
+      <div class="today-layout">
+        <!-- 메인 추천 카드 -->
+        <article class="featured-pick-card" id="primary-pick-card">
+          <div class="featured-media">
+            <img id="primary-pick-img" src="./assets/perilla-financier.jpg" alt="오늘의 추천 메뉴" />
+            <span class="pick-ribbon" id="primary-pick-badge">오늘의 1순위 추천</span>
+          </div>
+          <div class="featured-body">
+            <div class="pick-title-group">
+              <span class="pick-category" id="primary-pick-category">휘낭시에</span>
+              <h3 class="pick-name" id="primary-pick-name">들깨 휘낭시에</h3>
+              <p class="pick-en" id="primary-pick-en">Perilla Seed Financier</p>
+            </div>
+
+            <p class="pick-story" id="primary-pick-story"></p>
+
+            <!-- 테이스팅 밸런스 -->
+            <div class="taste-meters" id="primary-taste-meters" aria-label="맛 프로필"></div>
+
+            <div class="pairing-box">
+              <div class="pairing-row">
+                <span class="pairing-label">추천 음료 페어링</span>
+                <strong id="primary-pick-pairing">따뜻한 아메리카노</strong>
+              </div>
+              <div class="baker-note">
+                <span class="baker-note-tag">방앗간 팁</span>
+                <p id="primary-pick-tip"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 사이드 컬럼: 짝꿍 추천 + 오늘의 쿠키 운세 -->
+        <div class="today-side-stack">
+          <article class="companion-card" id="secondary-pick-card" role="button" tabindex="0">
+            <span class="mini-label">함께 담기 좋은 짝꿍 메뉴</span>
+            <div class="companion-inner">
+              <img id="secondary-pick-img" src="./assets/black-sesame-sable.jpg" alt="짝꿍 추천 메뉴" />
+              <div class="companion-info">
+                <span class="companion-badge" id="secondary-pick-badge">BEST</span>
+                <h3 id="secondary-pick-name">흑임자 사브레</h3>
+                <p id="secondary-pick-desc"></p>
+                <span class="text-link">자세히 보기 →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 인터랙티브 오늘의 쿠키 운세 티켓 -->
+          <div class="fortune-ticket">
+            <div class="fortune-head">
+              <span class="mini-label">QR 방문 손님 미니 이벤트</span>
+              <h3>오늘의 방앗간 쿠키 뽑기</h3>
+            </div>
+            <p class="fortune-intro" id="fortune-output">
+              무엇을 고를지 고민되시나요? 버튼을 눌러 오늘 나에게 딱 맞는 구움과자와 작은 한마디를 뽑아보세요.
+            </p>
+            <div class="fortune-result-chip hidden" id="fortune-menu-chip"></div>
+            <button type="button" class="btn-fortune" id="draw-fortune-btn">
+              <span aria-hidden="true">🥠</span>
+              <span>오늘의 쿠키 한 입 뽑아보기</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 방앗간의 고집 (브랜드 스토리) -->
+    <section class="section container" id="story">
+      <div class="story-banner">
+        <div class="story-lead">
+          <span class="eyebrow">OUR CRAFT</span>
+          <h2 class="section-title">작지만 묵직한 고소함,<br />동네의 작은 구움과자 방앗간</h2>
+          <p>
+            화려하게 꾸미기보다 정직한 재료의 본연에 집중합니다. 한 번 맛보면 자꾸만 생각나서
+            다시 발걸음하게 되는 성남 수정구 고등동의 숨은 구움과자집이 되고 싶습니다.
+          </p>
+        </div>
+        <div class="craft-pillars">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <h3>곡물 본연의 고소함</h3>
+            <p>들깨, 흑임자처럼 친숙하고 깊은 한국적 재료를 프랑스식 휘낭시에와 사브레로 섬세하게 풀어냅니다.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <h3>태운 버터의 겉바속촉</h3>
+            <p>발효버터를 천천히 태워 만든 뵈르 누아제트로 한 입 베어 물었을 때 퍼지는 풍미를 극대화합니다.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <h3>기분 좋은 동네 선물</h3>
+            <p>포장과 배달 위주로 정갈하게 담아내어 나만의 오후 간식으로도, 고마운 분께 전하는 작은 선물로도 좋습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 오시는 길 & 영업 안내 -->
+    <section class="section container" id="visit">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">VISIT BANGATGAN</span>
+          <h2 class="section-title">성남시 수정구에서 기다릴게요</h2>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <dl class="info-list">
+            <div class="info-row">
+              <dt>위치</dt>
+              <dd>
+                <span id="shop-address">경기도 성남시 수정구 청계산로 686, 1층 143호 (고등동)</span>
+                <button type="button" class="btn-inline-copy" id="copy-address-btn">주소 복사</button>
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt>영업시간</dt>
+              <dd>
+                <strong>평일 11:00 – 18:00</strong>
+                <span class="info-sub">토 · 일 주말 휴무 (재료 소진 시 조기 마감 / 변동 시 인스타 공지)</span>
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt>문의 · 예약</dt>
+              <dd>
+                <a href="tel:010-6453-2792" class="info-phone">010-6453-2792</a>
+                <span class="info-sub">포장 · 답례품 · 선물세트 문의 환영</span>
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt>인스타그램</dt>
+              <dd>
+                <a href="https://www.instagram.com/bangatgan_cookie" target="_blank" rel="noopener noreferrer" class="info-link">
+                  @bangatgan_cookie ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="visit-actions-card">
+          <span class="mini-label">QUICK DIRECTIONS &amp; LINKS</span>
+          <h3>길찾기와 소식을 한 번에</h3>
+          <p>명함이나 매장 QR로 들어오셨다면 아래 버튼으로 지도 앱을 바로 열거나 인스타그램을 팔로우해 두세요.</p>
+          <div class="action-buttons-grid">
+            <a href="https://map.naver.com/p/search/%EB%B0%A9%EC%95%97%EA%B0%84%EC%BF%A0%ED%82%A4%EC%A7%91%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC" target="_blank" rel="noopener noreferrer" class="dir-btn dir-naver">
+              <span class="dir-badge">N</span>
+              <span>네이버 지도</span>
+            </a>
+            <a href="https://map.kakao.com/?q=%EC%B2%AD%EA%B3%84%EC%82%B0%EB%A1%9C%20686%20%EB%B0%A9%EC%95%97%EA%B0%84%EC%BF%A0%ED%82%A4%EC%A7%91" target="_blank" rel="noopener noreferrer" class="dir-btn dir-kakao">
+              <span class="dir-badge">K</span>
+              <span>카카오맵</span>
+            </a>
+            <a href="https://www.instagram.com/bangatgan_cookie" target="_blank" rel="noopener noreferrer" class="dir-btn dir-insta">
+              <span class="dir-badge">IG</span>
+              <span>인스타그램</span>
+            </a>
+            <a href="tel:010-6453-2792" class="dir-btn dir-call">
+              <span class="dir-badge">☎</span>
+              <span>전화 문의</span>
+            </a>
+          </div>
+          <button type="button" class="btn-qr-wide" id="open-qr-btn-footer">
+            명함 · 매장 테이블용 QR 카드 만들기 / 인쇄하기
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-inner">
+      <div>
+        <strong class="brand-ko">방앗간쿠키집</strong>
+        <p>경기도 성남시 수정구 청계산로 686, 1층 143호 (고등동)</p>
+      </div>
+      <p class="footer-credit">날씨 연동: Open-Meteo (성남시 수정구 실시간 기상) · @bangatgan_cookie</p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 퀵 바 (QR 스캔 진입 고객용) -->
+  <nav class="mobile-dock" aria-label="모바일 빠른 이동">
+    <a href="#menu" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">📋</span>
+      <span>메뉴판</span>
+    </a>
+    <a href="#today-pick" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">🍪</span>
+      <span>오늘추천</span>
+    </a>
+    <a href="https://www.instagram.com/bangatgan_cookie" target="_blank" rel="noopener noreferrer" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">📷</span>
+      <span>인스타</span>
+    </a>
+    <a href="#visit" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">📍</span>
+      <span>길찾기</span>
+    </a>
+    <button type="button" class="dock-item" id="mobile-qr-btn">
+      <span class="dock-icon" aria-hidden="true">▣</span>
+      <span>QR카드</span>
+    </button>
+  </nav>
+
+  <!-- 메뉴 상세 테이스팅 모달 -->
+  <div class="modal-backdrop hidden" id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="modal-menu-title">
+    <div class="modal-card menu-modal-card">
+      <button type="button" class="modal-close" data-close-modal="menu-modal" aria-label="닫기">✕</button>
+      <div class="menu-modal-media">
+        <img id="modal-menu-img" src="" alt="" />
+        <span class="pick-ribbon" id="modal-menu-badge"></span>
+      </div>
+      <div class="menu-modal-body">
+        <span class="pick-category" id="modal-menu-category"></span>
+        <h3 id="modal-menu-title"></h3>
+        <p class="pick-en" id="modal-menu-en"></p>
+        <p class="modal-story" id="modal-menu-story"></p>
+        <div class="taste-meters" id="modal-menu-meters"></div>
+        <div class="modal-meta-box">
+          <div><span>추천 음료</span><strong id="modal-menu-pairing"></strong></div>
+          <div><span>알레르기 정보</span><strong id="modal-menu-allergens"></strong></div>
+          <div><span>방앗간 팁</span><strong id="modal-menu-tip"></strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 명함 & 매장 테이블용 QR 카드 모달 -->
+  <div class="modal-backdrop hidden" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card qr-modal-card">
+      <button type="button" class="modal-close no-print" data-close-modal="qr-modal" aria-label="닫기">✕</button>
+
+      <div class="qr-modal-header no-print">
+        <span class="eyebrow">BUSINESS CARD &amp; CAFE TABLE QR</span>
+        <h3 id="qr-modal-title">명함 · 매장 비치용 QR 카드</h3>
+        <p>사이트를 배포한 뒤 주소를 입력하시면 명함 뒷면이나 카운터에 바로 인쇄해 둘 수 있는 QR 카드가 생성됩니다.</p>
+
+        <div class="qr-controls">
+          <div class="qr-format-tabs" role="group" aria-label="카드 형태 선택">
+            <button type="button" class="qr-tab is-active" data-qr-style="business">명함 뒷면용 (가로형)</button>
+            <button type="button" class="qr-tab" data-qr-style="tent">매장 테이블용 (세로형)</button>
+          </div>
+          <label class="qr-url-field">
+            <span>방앗간쿠키집 사이트 주소 (QR 연결 URL)</span>
+            <input type="url" id="qr-url-input" placeholder="https://bangatgan-cookie.netlify.app/" />
+            <small class="qr-local-hint hidden" id="qr-local-hint">
+              현재 로컬 미리보기 주소로 생성되었습니다. 무료 배포 후 열린 사이트에서 열거나 위 칸에 배포 주소를 입력하면 손님 휴대폰에서도 바로 열리는 사이트 QR이 완성됩니다.
+            </small>
+          </label>
+        </div>
+      </div>
+
+      <!-- 인쇄 대상 영역 -->
+      <div class="qr-print-stage" id="qr-print-stage" data-card-style="business">
+        <div class="qr-card-sheet">
+          <div class="qr-card-left">
+            <span class="qr-card-eyebrow">SEONGNAM · SUJEONG-GU</span>
+            <strong class="qr-card-brand">방앗간쿠키집</strong>
+            <p class="qr-card-copy">오늘 수정구 날씨에 맞춰 추천하는<br />방앗간의 수제 구움과자를 만나보세요.</p>
+            <div class="qr-card-details">
+              <span>@bangatgan_cookie</span>
+              <span>성남시 수정구 청계산로 686, 1층 143호</span>
+              <span>평일 11:00–18:00 · 010-6453-2792</span>
+            </div>
+          </div>
+          <div class="qr-card-right">
+            <div class="qr-svg-box" id="qr-svg-container"></div>
+            <span class="qr-scan-hint">카메라로 스캔해 주세요</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-modal-footer no-print">
+        <button type="button" class="btn-secondary" id="copy-url-btn">링크 복사</button>
+        <button type="button" class="btn-primary" id="print-qr-btn">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

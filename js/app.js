@@ -1,0 +1,444 @@
+import {
+  SHOP_INFO,
+  MENU_ITEMS,
+  WEATHER_THEMES,
+  COOKIE_FORTUNES,
+  mapWmoToTheme,
+  getDailyRecommendation,
+  getKstDateParts,
+  getShopOpenStatus,
+} from "./data.js";
+import { WeatherAtmosphereCanvas } from "./weather-canvas.js";
+import { createQrSvg } from "./qr.js";
+
+const THEME_META_COLORS = {
+  sunny: "#F7EFE2",
+  cloudy: "#E8E6E1",
+  rainy: "#1D2A34",
+  snowy: "#E7EEF6",
+  sunset: "#261B16",
+};
+
+const state = {
+  liveWeather: null,
+  activeThemeId: "sunny",
+  primaryPickId: null,
+  activeFilter: "all",
+  lastFortuneIdx: -1,
+};
+
+let atmosphere = null;
+let toastTimer = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+  initAtmosphere();
+  renderShopOpenStatus();
+  bindMenuFilters();
+  bindFortuneTicket();
+  bindModals();
+  bindAddressCopy();
+
+  // 초기 기본값 렌더링 후 성남시 수정구 실시간 날씨 자동 연동 (배경 전용)
+  applyTheme("sunny");
+  fetchLiveSujeongWeather();
+});
+
+function initAtmosphere() {
+  const canvas = document.getElementById("weather-canvas");
+  if (canvas) {
+    atmosphere = new WeatherAtmosphereCanvas(canvas);
+  }
+}
+
+function renderShopOpenStatus() {
+  const badge = document.getElementById("shop-open-badge");
+  if (!badge) return;
+  const status = getShopOpenStatus();
+  badge.textContent = status.label;
+  badge.dataset.tone = status.tone;
+}
+
+/**
+ * Open-Meteo API로 성남시 수정구 고등동 실시간 날씨를 조회해 배경과 추천 메뉴에 자동 반영합니다.
+ */
+async function fetchLiveSujeongWeather() {
+  const { lat, lon } = SHOP_INFO.coords;
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m` +
+    `&daily=temperature_2m_max,temperature_2m_min` +
+    `&timezone=Asia%2FSeoul&forecast_days=1`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const cur = data.current;
+    const kst = getKstDateParts();
+    const mapped = mapWmoToTheme(cur.weather_code, cur.is_day, kst.hour);
+
+    state.liveWeather = {
+      themeId: mapped.themeId,
+      koDesc: mapped.koDesc,
+      temp: Math.round(cur.temperature_2m),
+    };
+
+    applyTheme(state.liveWeather.themeId);
+  } catch {
+    const kst = getKstDateParts();
+    const fallbackTheme = kst.hour >= 17 || kst.hour < 6 ? "sunset" : "sunny";
+    state.liveWeather = {
+      themeId: fallbackTheme,
+      koDesc: fallbackTheme === "sunset" ? "저녁 노을" : "맑음",
+      temp: null,
+      offline: true,
+    };
+    applyTheme(fallbackTheme);
+  }
+}
+
+function applyTheme(themeId) {
+  const theme = WEATHER_THEMES[themeId] || WEATHER_THEMES.sunny;
+  state.activeThemeId = theme.id;
+
+  // HTML 테마 속성 & 모바일 상단바 색상 변경
+  document.documentElement.dataset.weather = theme.id;
+  const themeMeta = document.getElementById("theme-color-meta");
+  if (themeMeta) {
+    themeMeta.setAttribute("content", THEME_META_COLORS[theme.id] || "#F7EFE2");
+  }
+
+  // 캔버스 대기 효과 업데이트
+  if (atmosphere) {
+    atmosphere.setTheme(theme.id);
+  }
+
+  // 히어로 카피 반영
+  setText("weather-headline", theme.headline);
+  setText("weather-subcopy", theme.subcopy);
+  setText("weather-ambient-note", theme.ambientNote);
+
+  updateHeaderWeatherPill();
+  renderDailyRecommendation(theme.id);
+  renderMenuGrid(state.activeFilter);
+}
+
+function updateHeaderWeatherPill() {
+  const pillText = document.getElementById("header-weather-text");
+  if (!pillText) return;
+  const theme = WEATHER_THEMES[state.activeThemeId] || WEATHER_THEMES.sunny;
+
+  if (state.liveWeather && !state.liveWeather.offline) {
+    pillText.textContent = `수정구 ${state.liveWeather.koDesc} ${state.liveWeather.temp}°C`;
+  } else {
+    pillText.textContent = `수정구 · ${theme.label}`;
+  }
+}
+
+function renderTasteMeters(container, notes) {
+  if (!container) return;
+  const specs = [
+    { label: "고소함", val: notes.nutty },
+    { label: "달콤함", val: notes.sweet },
+    { label: "바삭함", val: notes.crisp },
+  ];
+  container.innerHTML = specs
+    .map((s) => {
+      const dots = Array.from({ length: 5 }, (_, i) => {
+        return `<span class="meter-dot ${i < s.val ? "is-filled" : ""}" aria-hidden="true"></span>`;
+      }).join("");
+      return `
+        <div class="meter-item" aria-label="${s.label} 5점 중 ${s.val}점">
+          <span class="meter-label">${s.label}</span>
+          <div class="meter-dots">${dots}</div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderDailyRecommendation(themeId) {
+  const rec = getDailyRecommendation(themeId);
+  const { dateLabel, theme, primary, secondary } = rec;
+  state.primaryPickId = primary.id;
+
+  setText("recommend-date-label", `${dateLabel} · TODAY'S RECOMMENDATION`);
+  setText("recommend-section-title", theme.recommendTitle);
+  setText("recommend-reason", theme.recommendReason);
+
+  // 메인 추천 카드 바인딩
+  const pImg = document.getElementById("primary-pick-img");
+  if (pImg) {
+    pImg.src = primary.image;
+    pImg.alt = `${primary.name} - 방앗간쿠키집 오늘의 추천`;
+  }
+  setText("primary-pick-badge", `${theme.icon} 오늘의 1순위 추천`);
+  setText("primary-pick-category", primary.categoryLabel);
+  setText("primary-pick-name", primary.name);
+  setText("primary-pick-en", primary.english);
+  setText("primary-pick-story", primary.story);
+  setText("primary-pick-pairing", primary.pairing);
+  setText("primary-pick-tip", primary.bakerTip);
+  renderTasteMeters(document.getElementById("primary-taste-meters"), primary.notes);
+
+  // 짝꿍 추천 카드 바인딩
+  const sImg = document.getElementById("secondary-pick-img");
+  if (sImg) {
+    sImg.src = secondary.image;
+    sImg.alt = `${secondary.name} - 짝꿍 추천 메뉴`;
+  }
+  setText("secondary-pick-badge", secondary.badge);
+  setText("secondary-pick-name", secondary.name);
+  setText("secondary-pick-desc", secondary.shortDesc);
+
+  const sCard = document.getElementById("secondary-pick-card");
+  if (sCard) {
+    sCard.onclick = () => openMenuModal(secondary.id);
+    sCard.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openMenuModal(secondary.id);
+      }
+    };
+  }
+}
+
+function bindFortuneTicket() {
+  const btn = document.getElementById("draw-fortune-btn");
+  const output = document.getElementById("fortune-output");
+  const chip = document.getElementById("fortune-menu-chip");
+  if (!btn || !output || !chip) return;
+
+  btn.addEventListener("click", () => {
+    let idx = Math.floor(Math.random() * COOKIE_FORTUNES.length);
+    if (idx === state.lastFortuneIdx) {
+      idx = (idx + 1) % COOKIE_FORTUNES.length;
+    }
+    state.lastFortuneIdx = idx;
+    const picked = COOKIE_FORTUNES[idx];
+    const menu = MENU_ITEMS.find((m) => m.id === picked.menuId) || MENU_ITEMS[0];
+
+    output.innerHTML = `<strong>“${picked.title}”</strong><br/>${picked.message}`;
+    chip.classList.remove("hidden");
+    chip.innerHTML = `✨ 오늘의 쿠키 처방: <strong>${menu.name}</strong> <span style="opacity:.75">(${menu.pairing})</span>`;
+    chip.style.cursor = "pointer";
+    chip.onclick = () => openMenuModal(menu.id);
+    btn.innerHTML = `<span aria-hidden="true">↻</span><span>다른 쿠키 한 입 더 뽑기</span>`;
+  });
+}
+
+function bindMenuFilters() {
+  const tabs = document.querySelectorAll(".filter-tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const filter = tab.dataset.filter;
+      state.activeFilter = filter;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderMenuGrid(filter);
+    });
+  });
+}
+
+function renderMenuGrid(filter) {
+  const grid = document.getElementById("menu-grid");
+  if (!grid) return;
+
+  const list = filter === "all" ? MENU_ITEMS : MENU_ITEMS.filter((item) => item.category === filter);
+  grid.innerHTML = list
+    .map((item) => {
+      const isTodayPick = item.id === state.primaryPickId;
+      const tagHtml = isTodayPick
+        ? `<span class="menu-row-tag is-today">오늘 추천</span>`
+        : `<span class="menu-row-tag">${item.badge}</span>`;
+
+      return `
+        <article class="menu-row" data-menu-id="${item.id}" role="button" tabindex="0">
+          <img class="menu-row-thumb" src="${item.image}" alt="${item.name}" loading="lazy" />
+          <div class="menu-row-info">
+            <div class="menu-row-top">
+              <h3 class="menu-row-title">${item.name}</h3>
+              <span class="menu-row-cat">${item.categoryLabel}</span>
+              ${tagHtml}
+            </div>
+            <p class="menu-row-desc">${item.shortDesc}</p>
+          </div>
+          <span class="menu-row-arrow" aria-hidden="true">›</span>
+        </article>
+      `;
+    })
+    .join("");
+
+  grid.querySelectorAll(".menu-row").forEach((row) => {
+    const id = row.dataset.menuId;
+    row.addEventListener("click", () => openMenuModal(id));
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openMenuModal(id);
+      }
+    });
+  });
+}
+
+function openMenuModal(menuId) {
+  const item = MENU_ITEMS.find((m) => m.id === menuId);
+  const modal = document.getElementById("menu-modal");
+  if (!item || !modal) return;
+
+  const img = document.getElementById("modal-menu-img");
+  if (img) {
+    img.src = item.image;
+    img.alt = item.name;
+  }
+  setText("modal-menu-badge", item.badge);
+  setText("modal-menu-category", item.categoryLabel);
+  setText("modal-menu-title", item.name);
+  setText("modal-menu-en", item.english);
+  setText("modal-menu-story", item.story);
+  setText("modal-menu-pairing", item.pairing);
+  setText("modal-menu-allergens", item.allergens);
+  setText("modal-menu-tip", item.bakerTip);
+  renderTasteMeters(document.getElementById("modal-menu-meters"), item.notes);
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function getDefaultSiteUrl() {
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    return `${location.origin}${location.pathname}`;
+  }
+  return "https://bangatgan-cookie.netlify.app/";
+}
+
+function isLocalPreviewUrl(urlStr) {
+  return /^(file:|https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$))/i.test((urlStr || "").trim());
+}
+
+function updateQrLocalHint(urlStr) {
+  const hint = document.getElementById("qr-local-hint");
+  if (!hint) return;
+  hint.classList.toggle("hidden", !isLocalPreviewUrl(urlStr));
+}
+
+function openQrModal() {
+  const modal = document.getElementById("qr-modal");
+  const input = document.getElementById("qr-url-input");
+  if (!modal || !input) return;
+
+  if (!input.value) {
+    input.value = getDefaultSiteUrl();
+  }
+  renderQrPreview(input.value);
+  updateQrLocalHint(input.value);
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function renderQrPreview(urlText) {
+  const container = document.getElementById("qr-svg-container");
+  if (!container) return;
+  const safeUrl = (urlText || "").trim() || getDefaultSiteUrl();
+  container.innerHTML = createQrSvg(safeUrl, { fg: "#2B2017", bg: "#FFFFFF", quiet: 3 });
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+function bindModals() {
+  ["open-qr-btn", "open-qr-btn-footer", "mobile-qr-btn"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", openQrModal);
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+  });
+
+  document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal(backdrop.id);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeModal("menu-modal");
+      closeModal("qr-modal");
+    }
+  });
+
+  const qrInput = document.getElementById("qr-url-input");
+  if (qrInput) {
+    qrInput.addEventListener("input", () => {
+      renderQrPreview(qrInput.value);
+      updateQrLocalHint(qrInput.value);
+    });
+  }
+
+  const stage = document.getElementById("qr-print-stage");
+  document.querySelectorAll(".qr-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".qr-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
+      if (stage) stage.dataset.cardStyle = tab.dataset.qrStyle;
+    });
+  });
+
+  const printBtn = document.getElementById("print-qr-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => window.print());
+  }
+
+  const copyUrlBtn = document.getElementById("copy-url-btn");
+  if (copyUrlBtn && qrInput) {
+    copyUrlBtn.addEventListener("click", () => copyToClipboard(qrInput.value.trim(), "QR 연결 주소를 복사했어요."));
+  }
+}
+
+function bindAddressCopy() {
+  const btn = document.getElementById("copy-address-btn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    copyToClipboard(SHOP_INFO.address, "방앗간쿠키집 주소를 복사했어요.");
+  });
+}
+
+async function copyToClipboard(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    showToast(successMsg);
+  }
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 2400);
+}
