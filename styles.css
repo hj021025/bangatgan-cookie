@@ -1435,6 +1435,14 @@ a {
   padding: 22px 24px 26px;
 }
 
+.menu-modal-media.hidden + .menu-modal-body {
+  padding-top: 26px;
+}
+
+.menu-modal-media.hidden + .menu-modal-body .pick-cat-price-row {
+  padding-right: 44px;
+}
+
 .menu-modal-body h3 {
   margin: 4px 0 2px;
   font-family: var(--font-serif);
