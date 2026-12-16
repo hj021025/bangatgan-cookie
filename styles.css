@@ -412,6 +412,61 @@ a {
   word-break: keep-all;
 }
 
+/* Weather Info Strip (버튼 없는 순수 실시간 날씨 안내) */
+.weather-info-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.weather-strip-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.weather-strip-body {
+  min-width: 0;
+}
+
+.weather-strip-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.weather-strip-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.weather-strip-metrics {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
 /* CTA Buttons */
 .hero-cta-row {
   display: flex;
@@ -851,10 +906,31 @@ a {
   transform: translateY(-1px);
 }
 
-/* Compact Top Menu Board (한눈에 보는 전체 메뉴판) */
+/* Compact Top Menu Board (최상단 한눈에 보는 전체 메뉴판) */
 .section-menu-top {
-  padding-top: 16px;
-  padding-bottom: 36px;
+  padding-top: 22px;
+  padding-bottom: 28px;
+}
+
+.menu-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.menu-main-title {
+  margin-top: 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+.menu-board-lead {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  word-break: keep-all;
 }
 
 .menu-board-shell {

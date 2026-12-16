@@ -74,6 +74,7 @@ async function fetchLiveSujeongWeather() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const cur = data.current;
+    const daily = data.daily;
     const kst = getKstDateParts();
     const mapped = mapWmoToTheme(cur.weather_code, cur.is_day, kst.hour);
 
@@ -81,6 +82,11 @@ async function fetchLiveSujeongWeather() {
       themeId: mapped.themeId,
       koDesc: mapped.koDesc,
       temp: Math.round(cur.temperature_2m),
+      feelsLike: Math.round(cur.apparent_temperature),
+      humidity: Math.round(cur.relative_humidity_2m),
+      minTemp: daily?.temperature_2m_min?.[0] != null ? Math.round(daily.temperature_2m_min[0]) : null,
+      maxTemp: daily?.temperature_2m_max?.[0] != null ? Math.round(daily.temperature_2m_max[0]) : null,
+      fetchedAt: `${String(kst.hour).padStart(2, "0")}:${String(kst.minute).padStart(2, "0")}`,
     };
 
     applyTheme(state.liveWeather.themeId);
@@ -113,10 +119,22 @@ function applyTheme(themeId) {
     atmosphere.setTheme(theme.id);
   }
 
-  // 히어로 카피 반영
+  // 날씨 섹션 카피 & 실시간 수치 반영
   setText("weather-headline", theme.headline);
   setText("weather-subcopy", theme.subcopy);
   setText("weather-ambient-note", theme.ambientNote);
+  setText("weather-icon", theme.icon);
+
+  if (state.liveWeather && !state.liveWeather.offline) {
+    const lw = state.liveWeather;
+    const range =
+      lw.minTemp !== null && lw.maxTemp !== null ? ` · 최저 ${lw.minTemp}° / 최고 ${lw.maxTemp}°` : "";
+    setText("weather-fetched-time", `${lw.fetchedAt} 기준`);
+    setText("weather-metrics", `${lw.koDesc} ${lw.temp}°C (체감 ${lw.feelsLike}°C · 습도 ${lw.humidity}%${range})`);
+  } else if (state.liveWeather && state.liveWeather.offline) {
+    setText("weather-fetched-time", "시간대 감성 모드");
+    setText("weather-metrics", `현재 시각에 맞춘 '${theme.label}' 분위기로 보여드리고 있어요`);
+  }
 
   updateHeaderWeatherPill();
   renderDailyRecommendation(theme.id);
