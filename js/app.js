@@ -9,15 +9,15 @@ import {
   getKstDateParts,
   getShopOpenStatus,
 } from "./data.js";
-import { WeatherAtmosphereCanvas } from "./weather-canvas.js";
+import { WeatherAtmosphereCanvas, CartoonStageCanvas } from "./weather-canvas.js";
 import { createQrSvg } from "./qr.js";
 
 const THEME_META_COLORS = {
-  sunny: "#F7EFE2",
-  cloudy: "#E8E6E1",
-  rainy: "#1D2A34",
+  sunny: "#FBF4E6",
+  cloudy: "#ECEBE7",
+  rainy: "#E8EEF2",
   snowy: "#E7EEF6",
-  sunset: "#261B16",
+  sunset: "#F9ECDF",
 };
 
 const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
@@ -31,6 +31,7 @@ const state = {
 };
 
 let atmosphere = null;
+let cartoonStage = null;
 let toastTimer = null;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -50,6 +51,11 @@ function initAtmosphere() {
   const canvas = document.getElementById("weather-canvas");
   if (canvas) {
     atmosphere = new WeatherAtmosphereCanvas(canvas);
+  }
+  const fxCanvas = document.getElementById("cartoon-weather-fx");
+  const stageEl = document.getElementById("cartoon-stage");
+  if (fxCanvas && stageEl) {
+    cartoonStage = new CartoonStageCanvas(fxCanvas, stageEl);
   }
 }
 
@@ -119,11 +125,15 @@ function applyTheme(themeId) {
   if (atmosphere) {
     atmosphere.setTheme(theme.id);
   }
+  if (cartoonStage) {
+    cartoonStage.setTheme(theme.id);
+  }
 
   setText("weather-headline", theme.headline);
   setText("weather-subcopy", theme.subcopy);
   setText("weather-ambient-note", theme.ambientNote);
   setText("weather-icon", theme.icon);
+  setText("cartoon-chip-icon", theme.icon);
 
   if (state.liveWeather && !state.liveWeather.offline) {
     const lw = state.liveWeather;
@@ -131,9 +141,11 @@ function applyTheme(themeId) {
       lw.minTemp !== null && lw.maxTemp !== null ? ` · 최저 ${lw.minTemp}° / 최고 ${lw.maxTemp}°` : "";
     setText("weather-fetched-time", `${lw.fetchedAt} 기준`);
     setText("weather-metrics", `${lw.koDesc} ${lw.temp}°C (체감 ${lw.feelsLike}°C · 습도 ${lw.humidity}%${range})`);
+    setText("cartoon-chip-text", `성남시 수정구 · ${lw.koDesc} ${lw.temp}°C`);
   } else if (state.liveWeather && state.liveWeather.offline) {
     setText("weather-fetched-time", "시간대 감성 모드");
     setText("weather-metrics", `현재 시각에 맞춘 '${theme.label}' 분위기로 보여드리고 있어요`);
+    setText("cartoon-chip-text", `성남시 수정구 · ${theme.label}`);
   }
 
   updateHeaderWeatherPill();
@@ -391,14 +403,31 @@ function renderQrPreview(urlText) {
   container.innerHTML = createQrSvg(safeUrl, { fg: "#2B2017", bg: "#FFFFFF", quiet: 3 });
 }
 
+function openMenuBoardModal() {
+  const modal = document.getElementById("menu-board-modal");
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
 function closeModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
   modal.classList.add("hidden");
-  document.body.style.overflow = "";
+  const anyOpen = Array.from(document.querySelectorAll(".modal-backdrop")).some(
+    (m) => !m.classList.contains("hidden")
+  );
+  if (!anyOpen) {
+    document.body.style.overflow = "";
+  }
 }
 
 function bindModals() {
+  ["open-menu-board-btn", "hero-open-menu-btn", "recommend-open-menu-btn", "mobile-menu-btn"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", openMenuBoardModal);
+  });
+
   ["open-qr-btn", "open-qr-btn-footer", "mobile-qr-btn"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", openQrModal);
@@ -416,7 +445,12 @@ function bindModals() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeModal("menu-modal");
+      const menuDetail = document.getElementById("menu-modal");
+      if (menuDetail && !menuDetail.classList.contains("hidden")) {
+        closeModal("menu-modal");
+        return;
+      }
+      closeModal("menu-board-modal");
       closeModal("qr-modal");
     }
   });
