@@ -1890,6 +1890,15 @@ html[data-weather="snowy"] .cartoon-window-glow {
     min-height: 60px;
   }
 
+  .brand-emblem {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-ko {
+    font-size: 0.98rem;
+  }
+
   .brand-en {
     display: none;
   }
@@ -1898,9 +1907,19 @@ html[data-weather="snowy"] .cartoon-window-glow {
     display: none;
   }
 
+  .header-actions {
+    gap: 6px;
+  }
+
   .live-weather-pill {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  .btn-menu-trigger {
     padding: 6px 11px;
     font-size: 0.76rem;
+    white-space: nowrap;
   }
 
   .hero-section {
@@ -1918,7 +1937,7 @@ html[data-weather="snowy"] .cartoon-window-glow {
   }
 
   .menu-modal-head {
-    padding-right: 0;
+    padding-right: 36px;
   }
 
   .btn-insta-compact {
