@@ -29,6 +29,14 @@ const THEME_META_COLORS = {
 };
 
 const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
+// 임시 날씨 체험용 (원래 실시간 기상으로 돌릴 때는 null로 변경; ?weather=rainy|snowy|sunny|cloudy|sunset 파라미터도 지원)
+const FORCE_PREVIEW_WEATHER = "rainy";
+
+function getOverrideWeather() {
+  const param = new URLSearchParams(location.search).get("weather");
+  if (param && WEATHER_THEMES[param]) return param;
+  return FORCE_PREVIEW_WEATHER;
+}
 
 const state = {
   liveWeather: null,
@@ -57,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bindAddressCopy();
 
   // 초기 기본값 렌더링 후 성남시 수정구 실시간 날씨 자동 연동 (배경 + 캐릭터 옷차림)
-  applyTheme("sunny");
+  applyTheme(getOverrideWeather() || "sunny");
   fetchLiveSujeongWeather();
 });
 
@@ -143,9 +151,10 @@ async function fetchLiveSujeongWeather() {
     const kst = getKstDateParts();
     const mapped = mapWmoToTheme(cur.weather_code, cur.is_day, kst.hour);
 
+    const override = getOverrideWeather();
     state.liveWeather = {
-      themeId: mapped.themeId,
-      koDesc: mapped.koDesc,
+      themeId: override || mapped.themeId,
+      koDesc: override ? `${WEATHER_THEMES[override].label} (미리보기)` : mapped.koDesc,
       temp: Math.round(cur.temperature_2m),
       feelsLike: Math.round(cur.apparent_temperature),
       humidity: Math.round(cur.relative_humidity_2m),
@@ -157,10 +166,11 @@ async function fetchLiveSujeongWeather() {
     applyTheme(state.liveWeather.themeId);
   } catch {
     const kst = getKstDateParts();
-    const fallbackTheme = kst.hour >= 17 || kst.hour < 6 ? "sunset" : "sunny";
+    const override = getOverrideWeather();
+    const fallbackTheme = override || (kst.hour >= 17 || kst.hour < 6 ? "sunset" : "sunny");
     state.liveWeather = {
       themeId: fallbackTheme,
-      koDesc: fallbackTheme === "sunset" ? "저녁 노을" : "맑음",
+      koDesc: override ? `${WEATHER_THEMES[override].label} (미리보기)` : fallbackTheme === "sunset" ? "저녁 노을" : "맑음",
       temp: null,
       offline: true,
     };
