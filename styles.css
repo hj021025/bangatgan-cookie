@@ -1354,18 +1354,147 @@ html[data-weather="snowy"] .cartoon-window-glow {
   border-color: var(--lux-black);
 }
 
-.calendar-media {
+/* 직접 제작한 고화질 2027년 1월 영업일 달력 카드 */
+.calendar-sheet {
   position: relative;
   background: #ffffff;
-  aspect-ratio: 1 / 0.96;
-  overflow: hidden;
+  color: #1c1916;
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.calendar-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.cal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--lux-black);
+  color: var(--lux-cream);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.cal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #5b5046;
+  font-weight: 600;
+}
+
+.cal-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 168, 152, 0.85) 35%, rgba(244, 168, 152, 0.25) 100%);
+}
+
+.cal-header-title {
+  text-align: center;
+  font-family: var(--font-serif);
+}
+
+.cal-brand {
+  display: block;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cal-month-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.cal-open-pill {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(246, 174, 160, 0.78) 0%, rgba(246, 174, 160, 0.28) 100%);
+  font-size: 0.86rem;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 7px;
+  text-align: center;
+  align-items: center;
+}
+
+.cal-weekdays {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(28, 25, 22, 0.14);
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4f463d;
+}
+
+.cal-weekdays span:first-child {
+  color: #c94c4c;
+}
+
+.cal-cell {
+  position: relative;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2b2622;
+}
+
+.cal-cell.is-sun {
+  color: #c94c4c;
+}
+
+.cal-cell.is-open {
+  font-weight: 700;
+  color: #161412;
+  z-index: 1;
+}
+
+.cal-cell.is-open::before {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 172, 158, 0.82) 30%, rgba(246, 172, 158, 0.26) 75%, rgba(246, 172, 158, 0) 100%);
+  z-index: -1;
+}
+
+.cal-cell.is-today {
+  outline: 1.5px solid var(--lux-black);
+  outline-offset: -3px;
+  border-radius: 50%;
+}
+
+.cal-cell.is-today::after {
+  content: "오늘";
+  position: absolute;
+  bottom: -2px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: var(--lux-black);
   background: #ffffff;
+  padding: 0 3px;
+  line-height: 1;
 }
 
 .real-photo-tag {

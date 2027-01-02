@@ -35,7 +35,16 @@ export const INSTAGRAM_LIVE = {
   noticeTitle: "2027년 1월 영업일 및 새해 안내",
   noticeDate: "2026.12.31 인스타 공식 공지",
   noticePostUrl: "https://www.instagram.com/bangatgan_cookie/p/DhmZhjSh8iH/",
-  calendarImage: "./assets/real-2027-jan-calendar.jpg",
+  calendar2027Jan: {
+    title: "방앗간 쿠키집",
+    subtitle: "2027 1월 영업일",
+    year: 2027,
+    month: 1,
+    firstDayWeekday: 5, // 2027-01-01 = 금요일 (0:일, 1:월 ... 5:금, 6:토)
+    daysInMonth: 31,
+    openDays: [7, 8, 9, 14, 15, 16, 21, 22, 23, 28, 29, 30],
+    redHolidays: [1], // 1월 1일 신정
+  },
   updates: [
     {
       num: "01",
@@ -101,7 +110,7 @@ export const MENU_CATEGORIES = [
 ];
 
 export const MENU_ITEMS = [
-  // 휘낭시에류 (인스타 최신 라인업 기준 8종)
+  // 휘낭시에류 (단품은 단품 이미지 사용, 전용 사진이 없는 신메뉴는 이미지 비움)
   {
     id: "perilla-financier",
     name: "들깨 휘낭시에",
@@ -110,8 +119,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "대표 · 추천",
-    image: "./assets/real-financiers-tray.jpg",
-    isRealPhoto: true,
+    image: "./assets/perilla-financier.jpg",
+    isRealPhoto: false,
     shortDesc: "들깨의 진한 고소함과 버터 풍미가 어우러진 방앗간의 대표 메뉴",
     story:
       "방앗간이라는 상호처럼 곡물 본연의 고소한 향을 담아낸 대표 휘낭시에입니다. 첫 방문이라면 가장 먼저 추천해 드리는 메뉴예요.",
@@ -128,8 +137,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "기본",
-    image: "./assets/real-financiers-tray.jpg",
-    isRealPhoto: true,
+    image: "./assets/hero-bakery.jpg",
+    isRealPhoto: false,
     shortDesc: "버터와 아몬드의 담백하고 정석적인 풍미를 즐길 수 있는 기본 휘낭시에",
     story:
       "가장 기본이기에 재료 본연의 고소함에 집중한 플레인 휘낭시에입니다. 어느 음료와 곁들여도 부담 없이 어울립니다.",
@@ -146,8 +155,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "",
-    image: "./assets/real-giftbox-10.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "향긋한 얼그레이 홍차와 상큼한 오렌지 향이 어우러진 메뉴",
     story:
       "은은한 베르가못 홍차 향에 산뜻한 오렌지 풍미가 더해져 기분 전환이 필요한 오후에 잘 어울리는 휘낭시에입니다.",
@@ -164,8 +173,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "",
-    image: "./assets/real-financiers-tray.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "은은한 커피 풍미와 고소하게 씹히는 통 피칸이 올라간 휘낭시에",
     story:
       "커피 향과 통 피칸의 오독한 고소함이 만나 차분하고 묵직한 만족감을 주는 구움과자입니다.",
@@ -182,8 +191,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "",
-    image: "./assets/real-giftbox-10.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "진한 말차 반죽에 부드럽고 고소한 마카다미아를 더한 메뉴",
     story:
       "쌉싸름한 말차와 크리미한 마카다미아 너트가 조화를 이루는 색다른 조합의 휘낭시에입니다.",
@@ -200,8 +209,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "인기",
-    image: "./assets/real-financiers-tray.jpg",
-    isRealPhoto: true,
+    image: "./assets/salty-choco-financier.jpg",
+    isRealPhoto: false,
     shortDesc: "진한 초콜릿과 소금 결정이 어우러진 매력적인 단짠 메뉴",
     story:
       "깊은 초콜릿 풍미 위에 크리스탈 소금이 올라가 질리지 않고 깔끔하게 즐길 수 있는 인기 휘낭시에입니다.",
@@ -218,8 +227,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "인스타 라인업",
-    image: "./assets/real-giftbox-10.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "달콤하고 포근한 군고구마 풍미를 담은 겨울 시즌 휘낭시에",
     story:
       "최근 매장 라인업에 올라온 구수하고 달콤한 군고구마 휘낭시에입니다. 당일 준비 여부는 인스타그램 라인업을 확인해 주세요.",
@@ -236,8 +245,8 @@ export const MENU_ITEMS = [
     category: "financier",
     categoryLabel: "휘낭시에",
     badge: "NEW",
-    image: "./assets/real-giftbox-10.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "최근 새롭게 선보인 담백하고 색다른 감자 휘낭시에",
     story:
       "방앗간쿠키집 인스타그램에 최근 NEW 메뉴로 올라온 신상 휘낭시에입니다. 구수하고 담백한 매력을 느껴보세요.",
@@ -247,7 +256,7 @@ export const MENU_ITEMS = [
     bakerTip: "당일 출시 수량이 한정되어 있어 인스타 공지 확인 후 방문을 권해드려요.",
   },
 
-  // 사브레 및 쿠키류 (인스타 최신 라인업 기준 7종)
+  // 사브레 및 쿠키류
   {
     id: "black-sesame-sable",
     name: "흑임자피칸 사브레",
@@ -256,8 +265,8 @@ export const MENU_ITEMS = [
     category: "cookie",
     categoryLabel: "사브레 · 쿠키",
     badge: "대표",
-    image: "./assets/real-sable-giftbox.jpg",
-    isRealPhoto: true,
+    image: "./assets/black-sesame-sable.jpg",
+    isRealPhoto: false,
     shortDesc: "고소한 흑임자와 피칸이 어우러져 바삭하게 부서지는 대표 사브레",
     story:
       "진한 흑임자 풍미에 고소한 피칸을 더한 방앗간의 대표 사브레입니다. 선물용 사브레 박스 구성에도 빠지지 않는 인기 메뉴예요.",
@@ -274,8 +283,8 @@ export const MENU_ITEMS = [
     category: "cookie",
     categoryLabel: "사브레 · 쿠키",
     badge: "",
-    image: "./assets/real-sable-giftbox.jpg",
-    isRealPhoto: true,
+    image: "./assets/matcha-basque.jpg",
+    isRealPhoto: false,
     shortDesc: "쌉싸름하고 깊은 말차 향이 기분 좋게 남는 바삭한 사브레",
     story:
       "과하지 않은 단맛과 산뜻한 말차 풍미가 조화를 이루는 바삭한 버터 사브레입니다.",
@@ -292,8 +301,8 @@ export const MENU_ITEMS = [
     category: "cookie",
     categoryLabel: "사브레 · 쿠키",
     badge: "",
-    image: "./assets/real-sable-giftbox.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "향긋한 바닐라빈과 고소한 버터가 어우러진 클래식 사브레",
     story:
       "은은한 바닐라 향이 입안 가득 퍼지는 담백한 기본 사브레로, 아이들 간식으로도 잘 어울립니다.",
@@ -310,8 +319,8 @@ export const MENU_ITEMS = [
     category: "cookie",
     categoryLabel: "사브레 · 쿠키",
     badge: "인스타 라인업",
-    image: "./assets/real-sable-giftbox.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "고소한 통참깨 향이 입안 가득 퍼지는 담백한 사브레",
     story:
       "방앗간 이름에 꼭 어울리는 고소한 참깨 사브레입니다. 달지 않고 구수한 맛을 좋아하시는 분께 추천해요.",
@@ -328,8 +337,8 @@ export const MENU_ITEMS = [
     category: "cookie",
     categoryLabel: "사브레 · 쿠키",
     badge: "",
-    image: "./assets/real-sable-giftbox.jpg",
-    isRealPhoto: true,
+    image: "",
+    isRealPhoto: false,
     shortDesc: "카라멜라이징한 견과류와 바삭한 식감이 어우러진 플로랑탱",
     story:
       "다양한 재료의 고소함과 바삭한 카라멜 식감을 한 번에 느낄 수 있는 매력적인 구움과자입니다.",
@@ -346,7 +355,7 @@ export const MENU_ITEMS = [
     category: "cookie",
     categoryLabel: "사브레 · 쿠키",
     badge: "",
-    image: "./assets/salty-choco-financier.jpg",
+    image: "",
     isRealPhoto: false,
     shortDesc: "진한 초콜릿과 큼직한 마카다미아 식감이 살아있는 묵직한 쿠키",
     story:
@@ -375,7 +384,7 @@ export const MENU_ITEMS = [
     bakerTip: "선물용 박스에 한두 개 함께 넣으면 구성감이 한결 풍성해져요.",
   },
 
-  // 기타 디저트 · 선물박스 (인스타 최신 라인업 기준)
+  // 기타 디저트 · 선물박스 (세트 사진은 선물박스 항목에만 사용!)
   {
     id: "basque-cheesecake",
     name: "바스크 치즈케이크",
@@ -419,7 +428,7 @@ export const MENU_ITEMS = [
     priceText: "구성별 상이",
     category: "cake",
     categoryLabel: "기타 · 선물박스",
-    badge: "답례품 · 단체",
+    badge: "세트 · 답례품",
     image: "./assets/real-giftbox-10.jpg",
     isRealPhoto: true,
     shortDesc: "휘낭시에 3구/5구/10구 박스 및 선물용 사브레 세트, 기업 답례품 주문 가능",
@@ -443,7 +452,7 @@ export const WEATHER_THEMES = {
       "수정구 골목에 맑은 햇빛이 가득해요. 겉면이 바삭하게 구워진 쿠키 한 봉지와 시원한 커피가 잘 어울리는 오후입니다.",
     recommendTitle: "햇살 좋은 오늘의 추천",
     recommendReason: "맑은 날엔 산뜻하고 바삭한 식감과 고소한 버터 향이 가장 기분 좋게 어울려요.",
-    preferredIds: ["perilla-financier", "earlgrey-orange-financier", "matcha-sable", "plain-financier"],
+    preferredIds: ["perilla-financier", "matcha-sable", "plain-financier"],
     ambientNote: "오븐에서 갓 나온 버터 향이 창가의 햇살과 섞여 천천히 번지고 있어요.",
   },
   cloudy: {
@@ -455,8 +464,8 @@ export const WEATHER_THEMES = {
     subcopy:
       "차분하고 부드러운 하늘 아래, 방앗간에서 고소하게 구워낸 곡물 구움과자 향이 유독 따뜻하게 느껴지는 날이에요.",
     recommendTitle: "포근한 흐린 날의 추천",
-    recommendReason: "차분한 날씨엔 입안을 꽉 채워주는 흑임자·들깨·피칸의 깊은 고소함이 마음을 편하게 해줘요.",
-    preferredIds: ["black-sesame-sable", "perilla-financier", "coffee-pecan-financier", "everything-florentin"],
+    recommendReason: "차분한 날씨엔 입안을 꽉 채워주는 흑임자·들깨의 깊은 고소함이 마음을 편하게 해줘요.",
+    preferredIds: ["black-sesame-sable", "perilla-financier", "plain-financier"],
     ambientNote: "낮은 구름 덕분에 가게 안 오븐의 온기가 더 아늑하게 머무는 시간이에요.",
   },
   rainy: {
@@ -468,8 +477,8 @@ export const WEATHER_THEMES = {
     subcopy:
       "빗소리를 들으며 즐기는 진한 다크 초콜릿과 촉촉한 휘낭시에. 우산을 접고 잠시 들러 따뜻한 달콤함을 챙겨가세요.",
     recommendTitle: "비 오는 날의 위로 메뉴",
-    recommendReason: "비 오는 날엔 진한 솔티초코와 부드러운 치즈케이크·수제카라멜 쿠키 같은 묵직한 달콤함이 제격이에요.",
-    preferredIds: ["salty-choco-financier", "basque-cheesecake", "caramel-sand-cookie", "sweet-potato-financier"],
+    recommendReason: "비 오는 날엔 진한 솔티초코와 부드러운 바스크 치즈케이크 같은 묵직한 달콤함이 제격이에요.",
+    preferredIds: ["salty-choco-financier", "basque-cheesecake", "black-sesame-sable"],
     ambientNote: "비 오는 날엔 초콜릿과 버터의 깊은 향이 더욱 진하게 느껴집니다.",
   },
   snowy: {
@@ -481,8 +490,8 @@ export const WEATHER_THEMES = {
     subcopy:
       "차가운 겨울 공기 속에서도 방앗간 오븐 앞은 늘 따뜻합니다. 손끝을 녹여줄 고소한 휘낭시에와 달콤한 구움과자를 준비했어요.",
     recommendTitle: "눈 오는 날의 따뜻한 추천",
-    recommendReason: "하얀 눈이 내리는 날엔 구수한 들깨와 군고구마, 흑임자피칸 사브레가 가장 포근해요.",
-    preferredIds: ["perilla-financier", "sweet-potato-financier", "black-sesame-sable", "basque-cheesecake"],
+    recommendReason: "하얀 눈이 내리는 날엔 구수한 들깨와 흑임자피칸 사브레, 부드러운 치즈케이크가 가장 포근해요.",
+    preferredIds: ["perilla-financier", "basque-cheesecake", "black-sesame-sable"],
     ambientNote: "눈길 조심해서 오세요. 오븐의 온기를 고스란히 담아 정성스럽게 포장해 드릴게요.",
   },
   sunset: {
@@ -494,8 +503,8 @@ export const WEATHER_THEMES = {
     subcopy:
       "오늘 하루도 수고 많으셨어요. 집으로 돌아가는 길, 내일 아침 커피와 함께할 작은 구움과자 한 봉지는 어떠세요?",
     recommendTitle: "하루를 닫는 저녁의 추천",
-    recommendReason: "노을이 지는 시간엔 묵직한 단짠과 깊은 버터·견과류 여운이 하루의 피로를 녹여줘요.",
-    preferredIds: ["salty-choco-financier", "plain-financier", "black-sesame-sable", "coffee-pecan-financier"],
+    recommendReason: "노을이 지는 시간엔 묵직한 단짠과 깊은 버터 여운이 하루의 피로를 녹여줘요.",
+    preferredIds: ["salty-choco-financier", "plain-financier", "black-sesame-sable"],
     ambientNote: "목·금(11–18시), 토(11–16시) 영업합니다. 당일 마감 라인업은 인스타에서 확인해 주세요.",
   },
 };

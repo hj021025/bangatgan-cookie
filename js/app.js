@@ -70,6 +70,8 @@ function renderShopOpenStatus() {
 }
 
 function renderInstagramLive() {
+  renderJanCalendar();
+
   const updatesList = document.getElementById("insta-updates-list");
   if (updatesList) {
     updatesList.innerHTML = INSTAGRAM_LIVE.updates
@@ -205,6 +207,53 @@ function updateHeaderWeatherPill() {
   } else {
     pillText.textContent = `수정구 · ${theme.label}`;
   }
+}
+
+function renderJanCalendar() {
+  const host = document.getElementById("jan-calendar-widget");
+  if (!host) return;
+
+  const cal = INSTAGRAM_LIVE.calendar2027Jan;
+  const kst = getKstDateParts();
+  const isThisMonth = kst.year === cal.year && kst.month === cal.month;
+  const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const cells = [];
+  for (let i = 0; i < cal.firstDayWeekday; i++) {
+    cells.push(`<span class="cal-cell" aria-hidden="true"></span>`);
+  }
+  for (let day = 1; day <= cal.daysInMonth; day++) {
+    const col = (cal.firstDayWeekday + day - 1) % 7;
+    const isSun = col === 0 || cal.redHolidays.includes(day);
+    const isOpen = cal.openDays.includes(day);
+    const isToday = isThisMonth && kst.day === day;
+    const cls = ["cal-cell", isSun ? "is-sun" : "", isOpen ? "is-open" : "", isToday ? "is-today" : ""]
+      .filter(Boolean)
+      .join(" ");
+    cells.push(
+      `<span class="${cls}" aria-label="${cal.month}월 ${day}일 ${isOpen ? "영업일" : "휴무일"}">${day}</span>`
+    );
+  }
+
+  host.innerHTML = `
+    <div class="cal-top-bar">
+      <span class="cal-badge">인스타 공식 공지 · 2026.12.31</span>
+      <span class="cal-legend"><span class="cal-legend-dot" aria-hidden="true"></span>영업일 (목·금·토)</span>
+    </div>
+    <div class="cal-header-title">
+      <span class="cal-brand">${cal.title}</span>
+      <div class="cal-month-row">
+        <span>2027 ${cal.month}월</span>
+        <span class="cal-open-pill">영업일</span>
+      </div>
+    </div>
+    <div class="cal-grid cal-weekdays">
+      ${weekdays.map((w) => `<span>${w}</span>`).join("")}
+    </div>
+    <div class="cal-grid">
+      ${cells.join("")}
+    </div>
+  `;
 }
 
 function renderTasteMeters(container, notes) {
