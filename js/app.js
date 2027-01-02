@@ -1,6 +1,7 @@
 import {
   SHOP_INFO,
   INSTAGRAM_LIVE,
+  NAVER_ALLEY_REVIEWS,
   MENU_CATEGORIES,
   MENU_ITEMS,
   WEATHER_THEMES,
@@ -11,6 +12,12 @@ import {
   getShopOpenStatus,
 } from "./data.js";
 import { WeatherAtmosphereCanvas, CartoonStageCanvas } from "./weather-canvas.js";
+import {
+  ALLEY_CHARACTERS,
+  resolveOutfitMode,
+  getOutfitBadgeText,
+  renderCharacterSvg,
+} from "./alley-characters.js";
 import { createQrSvg } from "./qr.js";
 
 const THEME_META_COLORS = {
@@ -29,22 +36,27 @@ const state = {
   primaryPickId: null,
   activeFilter: "all",
   lastFortuneIdx: -1,
+  alleyIdx: 0,
+  alleyExtraMode: false,
+  outfitMode: "cold",
 };
 
 let atmosphere = null;
 let cartoonStage = null;
 let toastTimer = null;
+let alleyTimer = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   initAtmosphere();
   renderShopOpenStatus();
   renderInstagramLive();
+  initAlleyCharacters();
   bindMenuFilters();
   bindFortuneTicket();
   bindModals();
   bindAddressCopy();
 
-  // 초기 기본값 렌더링 후 성남시 수정구 실시간 날씨 자동 연동 (배경 전용)
+  // 초기 기본값 렌더링 후 성남시 수정구 실시간 날씨 자동 연동 (배경 + 캐릭터 옷차림)
   applyTheme("sunny");
   fetchLiveSujeongWeather();
 });
@@ -175,9 +187,16 @@ function applyTheme(themeId) {
 
   setText("weather-headline", theme.headline);
   setText("weather-subcopy", theme.subcopy);
-  setText("weather-ambient-note", theme.ambientNote);
   setText("weather-icon", theme.icon);
   setText("cartoon-chip-icon", theme.icon);
+
+  const curTemp = state.liveWeather && typeof state.liveWeather.temp === "number" ? state.liveWeather.temp : null;
+  const nextOutfit = resolveOutfitMode(theme.id, curTemp);
+  if (nextOutfit !== state.outfitMode) {
+    state.outfitMode = nextOutfit;
+    renderAlleyCharacters();
+  }
+  setText("outfit-mode-tag", getOutfitBadgeText(state.outfitMode, curTemp));
 
   if (state.liveWeather && !state.liveWeather.offline) {
     const lw = state.liveWeather;
@@ -254,6 +273,88 @@ function renderJanCalendar() {
       ${cells.join("")}
     </div>
   `;
+}
+
+function initAlleyCharacters() {
+  renderAlleyCharacters();
+  setActiveAlleyReview(0);
+
+  const nextBtn = document.getElementById("next-reaction-btn");
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      advanceAlleyReview();
+      resetAlleyTimer();
+    });
+  }
+  resetAlleyTimer();
+}
+
+function renderAlleyCharacters() {
+  const container = document.getElementById("alley-sidewalk");
+  if (!container) return;
+
+  const emotes = ["♥", "✨", "🍪", "☕", "🐾"];
+  container.innerHTML = ALLEY_CHARACTERS.map((char, idx) => {
+    const isSpeaking = idx === state.alleyIdx;
+    return `
+      <button
+        type="button"
+        class="alley-char-btn ${isSpeaking ? "is-speaking" : ""}"
+        data-char-idx="${idx}"
+        style="--char-delay: ${(idx * 0.65).toFixed(2)}s"
+        aria-label="${char.label}의 리뷰 보기"
+      >
+        <span class="char-emote" aria-hidden="true">${emotes[idx % emotes.length]}</span>
+        ${renderCharacterSvg(char, state.outfitMode)}
+      </button>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".alley-char-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.charIdx);
+      if (idx === state.alleyIdx) {
+        state.alleyExtraMode = !state.alleyExtraMode;
+      } else {
+        state.alleyExtraMode = false;
+      }
+      setActiveAlleyReview(idx);
+      resetAlleyTimer();
+    });
+  });
+}
+
+function setActiveAlleyReview(idx) {
+  state.alleyIdx = idx % NAVER_ALLEY_REVIEWS.length;
+  const rev = NAVER_ALLEY_REVIEWS[state.alleyIdx];
+  const line = state.alleyExtraMode && rev.extraLine ? rev.extraLine : rev.line;
+
+  setText("alley-speech-line", `“${line}”`);
+  setText("alley-speech-author", `${rev.author} · 네이버 방문자 리뷰`);
+
+  const bubble = document.getElementById("comic-speech-bubble");
+  if (bubble) {
+    const pointerStops = ["13%", "31%", "50%", "69%", "86%"];
+    bubble.style.setProperty("--pointer-left", pointerStops[state.alleyIdx] || "13%");
+  }
+
+  const buttons = document.querySelectorAll(".alley-char-btn");
+  buttons.forEach((btn, i) => {
+    btn.classList.toggle("is-speaking", i === state.alleyIdx);
+  });
+}
+
+function advanceAlleyReview() {
+  const nextIdx = (state.alleyIdx + 1) % NAVER_ALLEY_REVIEWS.length;
+  if (nextIdx === 0) {
+    state.alleyExtraMode = !state.alleyExtraMode;
+  }
+  setActiveAlleyReview(nextIdx);
+}
+
+function resetAlleyTimer() {
+  clearInterval(alleyTimer);
+  alleyTimer = setInterval(advanceAlleyReview, 4200);
 }
 
 function renderTasteMeters(container, notes) {

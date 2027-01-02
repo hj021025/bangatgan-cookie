@@ -28,7 +28,43 @@ export const SHOP_INFO = {
     closedNote: "2027년 1월부터 매주 목·금·토 영업 (월·화·수·일 휴무)",
     jan2027OpenDays: [7, 8, 9, 14, 15, 16, 21, 22, 23, 28, 29, 30],
   },
+  naverRating: "4.97",
+  naverReviewCount: 60,
 };
+
+// 네이버 지도 실제 방문자 고평점 리뷰를 한 문장으로 간결하게 추린 길목 캐릭터 반응들
+export const NAVER_ALLEY_REVIEWS = [
+  {
+    charId: "kid",
+    author: "권코 · ★4.5",
+    line: "산책하다 들렀는데 쿠키랑 타르트 다 맛있어요!",
+    extraLine: "모서리는 빠쟉하고 속은 촉촉해서 자꾸 생각나요!",
+  },
+  {
+    charId: "young-woman",
+    author: "ㅁlㄴl · ★5.0",
+    line: "들깨 휘낭시에가 계속 생각나서 또 찾아왔어요!",
+    extraLine: "선물포장도 깔끔해서 친구 선물로 딱이었어요!",
+  },
+  {
+    charId: "young-man",
+    author: "브링그린 · ★5.0",
+    line: "솔티초코랑 들깨 휘낭시에, 커피랑 마시니 행복해요!",
+    extraLine: "초코 마카다미아 쿠키까지 모든 메뉴가 다 맛있어요!",
+  },
+  {
+    charId: "grandma",
+    author: "Mary no · ★5.0",
+    line: "사장님 미소가 따뜻하고 5구 선물세트도 정성 가득해요!",
+    extraLine: "온가족이 애정하는 동네 단골 휘낭시에 맛집이에요!",
+  },
+  {
+    charId: "neighbor-pet",
+    author: "롬닝뢰 · ★5.0",
+    line: "바삭한 휘낭시에가 최고! 동네에 오래오래 계셔주세요!",
+    extraLine: "재료를 아끼지 않고 듬뿍 넣은 차원이 다른 맛이에요!",
+  },
+];
 
 // 인스타그램(@bangatgan_cookie) 2027년 1월 공식 공지 & 매장 실제 촬영 사진
 export const INSTAGRAM_LIVE = {
