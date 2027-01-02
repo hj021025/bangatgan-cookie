@@ -180,68 +180,6 @@ a {
   padding-inline: 20px;
 }
 
-/* Top 1-Line Notice Bar */
-.top-notice-bar {
-  background: #1c1814;
-  color: #faf6ee;
-  border-bottom: 1px solid rgba(250, 246, 238, 0.12);
-  font-size: 0.79rem;
-}
-
-.top-notice-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 36px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-}
-
-.top-notice-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-
-.top-notice-badge {
-  flex-shrink: 0;
-  padding: 1px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: #fffcf6;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.top-notice-text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #f3eadb;
-  font-weight: 500;
-  transition: opacity 0.22s ease;
-}
-
-.top-notice-text.is-fading {
-  opacity: 0;
-}
-
-.top-notice-more {
-  flex-shrink: 0;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #e6ba86;
-  white-space: nowrap;
-}
-
-.top-notice-more:hover {
-  text-decoration: underline;
-}
-
 /* Header */
 .site-header {
   position: sticky;
@@ -904,162 +842,6 @@ html[data-weather="snowy"] .cartoon-window-glow {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-}
-
-/* Hero Quick Picks Shelf (대표 인기 메뉴 4종 바로 보기) */
-.hero-quick-picks {
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-.hero-picks-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.hero-picks-title-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 10px;
-}
-
-.hero-picks-kicker {
-  font-family: var(--font-en);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--accent);
-}
-
-.hero-picks-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.hero-picks-all-btn {
-  border: none;
-  background: transparent;
-  padding: 2px 4px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent-deep);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.hero-picks-all-btn:hover {
-  text-decoration: underline;
-}
-
-.hero-picks-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.hero-pick-card {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  padding: 10px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.hero-pick-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  background: var(--surface-strong);
-  box-shadow: 0 12px 24px rgba(42, 31, 18, 0.1);
-}
-
-.hero-pick-card:active {
-  transform: scale(0.98);
-}
-
-.hero-pick-thumb {
-  position: relative;
-  width: 62px;
-  height: 62px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-}
-
-.hero-pick-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-pick-photo-tag {
-  position: absolute;
-  left: 4px;
-  bottom: 4px;
-  padding: 1px 5px;
-  border-radius: 6px;
-  background: rgba(22, 20, 18, 0.68);
-  color: #faf6ee;
-  font-size: 0.58rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.hero-pick-photo-tag.is-real {
-  background: rgba(16, 98, 52, 0.85);
-}
-
-.hero-pick-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 2px;
-}
-
-.hero-pick-badge {
-  align-self: flex-start;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-deep);
-  font-size: 0.65rem;
-  font-weight: 700;
-}
-
-.hero-pick-name {
-  font-size: 0.86rem;
-  font-weight: 700;
-  line-height: 1.28;
-  color: var(--ink);
-  word-break: keep-all;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.hero-pick-price {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent);
 }
 
 .btn-primary,
@@ -2690,10 +2472,6 @@ html[data-weather="snowy"] .cartoon-window-glow {
     min-height: 240px;
   }
 
-  .hero-picks-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .price-board-groups {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2706,33 +2484,6 @@ html[data-weather="snowy"] .cartoon-window-glow {
 
   .header-inner {
     min-height: 60px;
-  }
-
-  .top-notice-bar {
-    font-size: 0.73rem;
-  }
-
-  .top-notice-inner {
-    min-height: 32px;
-    gap: 8px;
-  }
-
-  .hero-picks-grid {
-    gap: 8px;
-  }
-
-  .hero-pick-card {
-    padding: 8px;
-    gap: 8px;
-  }
-
-  .hero-pick-thumb {
-    width: 52px;
-    height: 52px;
-  }
-
-  .hero-pick-name {
-    font-size: 0.8rem;
   }
 
   .brand-emblem {

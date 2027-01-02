@@ -28,16 +28,6 @@ const THEME_META_COLORS = {
 };
 
 const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
-const HERO_PICK_IDS = [
-  "perilla-financier",
-  "salty-choco-financier",
-  "black-sesame-sable",
-  "gift-box-set",
-];
-const TOP_NOTICES = [
-  "1월부터 목·금 11:00–18:00 · 토 11:00–16:00 영업 (1/7 첫 오픈)",
-  "네이버 방문자 평점 ★4.97 · 들깨 휘낭시에 · 흑임자피칸 사브레 인기",
-];
 // 임시 날씨 체험용 (원래 실시간 기상으로 돌릴 때는 null로 변경; ?weather=rainy|snowy|sunny|cloudy|sunset 파라미터도 지원)
 const FORCE_PREVIEW_WEATHER = null;
 
@@ -64,9 +54,7 @@ let alleyTimer = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   initAtmosphere();
-  initTopNoticeTicker();
   renderShopOpenStatus();
-  renderHeroQuickPicks();
   renderInstagramLive();
   initAlleyCharacters();
   bindMenuFilters();
@@ -77,53 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(getOverrideWeather() || "sunny");
   fetchLiveSujeongWeather();
 });
-
-function initTopNoticeTicker() {
-  const el = document.getElementById("top-notice-text");
-  if (!el || TOP_NOTICES.length < 2) return;
-  let idx = 0;
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
-
-  setInterval(() => {
-    el.classList.add("is-fading");
-    setTimeout(() => {
-      idx = (idx + 1) % TOP_NOTICES.length;
-      el.textContent = TOP_NOTICES[idx];
-      el.classList.remove("is-fading");
-    }, 220);
-  }, 5000);
-}
-
-function renderHeroQuickPicks() {
-  const grid = document.getElementById("hero-picks-grid");
-  if (!grid) return;
-
-  const picks = HERO_PICK_IDS.map((id) => MENU_ITEMS.find((m) => m.id === id)).filter(Boolean);
-  grid.innerHTML = picks
-    .map((item) => {
-      const photoTag = item.isRealPhoto ? "실제사진" : "예시";
-      const badgeText = item.badge || item.categoryLabel;
-      return `
-        <button type="button" class="hero-pick-card" data-menu-id="${item.id}">
-          <div class="hero-pick-thumb">
-            <img src="${item.image || "./assets/hero-bakery.jpg"}" alt="${item.name}" loading="lazy" />
-            <span class="hero-pick-photo-tag ${item.isRealPhoto ? "is-real" : ""}">${photoTag}</span>
-          </div>
-          <div class="hero-pick-meta">
-            <span class="hero-pick-badge">${badgeText}</span>
-            <strong class="hero-pick-name">${item.name}</strong>
-            <span class="hero-pick-price">${item.priceText}</span>
-          </div>
-        </button>
-      `;
-    })
-    .join("");
-
-  grid.querySelectorAll(".hero-pick-card").forEach((card) => {
-    card.addEventListener("click", () => openMenuModal(card.dataset.menuId));
-  });
-}
 
 function initAtmosphere() {
   const canvas = document.getElementById("weather-canvas");
@@ -656,7 +597,7 @@ function closeModal(modalId) {
 }
 
 function bindModals() {
-  ["open-menu-board-btn", "hero-open-menu-btn", "hero-picks-all-btn", "recommend-open-menu-btn", "mobile-menu-btn"].forEach((id) => {
+  ["open-menu-board-btn", "hero-open-menu-btn", "recommend-open-menu-btn", "mobile-menu-btn"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", openMenuBoardModal);
   });
