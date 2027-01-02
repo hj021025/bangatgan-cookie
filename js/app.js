@@ -1,5 +1,6 @@
 import {
   SHOP_INFO,
+  INSTAGRAM_LIVE,
   MENU_CATEGORIES,
   MENU_ITEMS,
   WEATHER_THEMES,
@@ -37,6 +38,7 @@ let toastTimer = null;
 document.addEventListener("DOMContentLoaded", () => {
   initAtmosphere();
   renderShopOpenStatus();
+  renderInstagramLive();
   bindMenuFilters();
   bindFortuneTicket();
   bindModals();
@@ -65,6 +67,46 @@ function renderShopOpenStatus() {
   const status = getShopOpenStatus();
   badge.textContent = status.label;
   badge.dataset.tone = status.tone;
+}
+
+function renderInstagramLive() {
+  const updatesList = document.getElementById("insta-updates-list");
+  if (updatesList) {
+    updatesList.innerHTML = INSTAGRAM_LIVE.updates
+      .map(
+        (u) => `
+        <div class="update-item">
+          <span class="update-num">${u.num}</span>
+          <div>
+            <strong>${u.title}</strong>
+            <p>${u.desc}</p>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  const gallery = document.getElementById("real-gallery-grid");
+  if (gallery) {
+    gallery.innerHTML = INSTAGRAM_LIVE.realGallery
+      .map(
+        (g) => `
+        <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="real-photo-card">
+          <div class="real-photo-media">
+            <img src="${g.image}" alt="${g.title}" loading="lazy" />
+            <span class="real-photo-tag">${g.date}</span>
+          </div>
+          <div class="real-photo-body">
+            <strong>${g.title}</strong>
+            <p>${g.caption}</p>
+            <span class="real-photo-link">인스타 게시물 보기 ↗</span>
+          </div>
+        </a>
+      `
+      )
+      .join("");
+  }
 }
 
 /**
@@ -346,7 +388,7 @@ function openMenuModal(menuId) {
       img.alt = "";
     }
   }
-  setText("modal-menu-badge", item.badge || item.categoryLabel);
+  setText("modal-menu-badge", item.isRealPhoto ? "📷 매장 실제 사진" : item.badge || item.categoryLabel);
   setText("modal-menu-category", item.categoryLabel);
   setText("modal-menu-price", item.priceText);
   setText("modal-menu-title", item.name);
