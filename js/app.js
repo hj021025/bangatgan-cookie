@@ -13,11 +13,11 @@ import { WeatherAtmosphereCanvas, CartoonStageCanvas } from "./weather-canvas.js
 import { createQrSvg } from "./qr.js";
 
 const THEME_META_COLORS = {
-  sunny: "#FBF4E6",
-  cloudy: "#ECEBE7",
-  rainy: "#E8EEF2",
-  snowy: "#E7EEF6",
-  sunset: "#F9ECDF",
+  sunny: "#FBF6EC",
+  cloudy: "#F6F3ED",
+  rainy: "#F4F3EF",
+  snowy: "#F5F7FA",
+  sunset: "#FAF1E7",
 };
 
 const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";

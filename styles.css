@@ -8,132 +8,91 @@
   --font-en: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  /* 기본값 (sunny - 맑은 햇살) */
-  --sky-top: #fbf4e6;
-  --sky-mid: #f4e8d3;
-  --sky-bottom: #eadbc1;
+  /* 성수동 감성 카페 크림 종이 바탕 + 모던 럭셔리 딥블랙·크림 고대비 버튼 */
+  --sky-top: #fbf6ec;
+  --sky-mid: #f5ede0;
+  --sky-bottom: #eee3d1;
+  --bloom-a: rgba(255, 212, 146, 0.42);
+  --bloom-b: rgba(240, 182, 114, 0.24);
 
-  --surface: rgba(255, 252, 245, 0.78);
-  --surface-strong: rgba(255, 253, 248, 0.92);
-  --surface-subtle: rgba(246, 236, 218, 0.62);
-  --border: rgba(112, 82, 52, 0.14);
-  --border-strong: rgba(112, 82, 52, 0.25);
+  --surface: rgba(255, 253, 248, 0.84);
+  --surface-strong: rgba(255, 254, 250, 0.96);
+  --surface-subtle: rgba(246, 238, 224, 0.72);
+  --border: rgba(24, 20, 16, 0.11);
+  --border-strong: rgba(24, 20, 16, 0.22);
 
-  --ink: #2b2017;
-  --ink-muted: #5d4a3a;
-  --ink-soft: #856f5b;
+  --ink: #161412;
+  --ink-muted: #52483e;
+  --ink-soft: #7f7366;
 
   --accent: #b86623;
   --accent-deep: #8c4814;
-  --accent-soft: rgba(184, 102, 35, 0.12);
-  --accent-contrast: #fffbf4;
+  --accent-soft: rgba(184, 102, 35, 0.11);
+  --accent-contrast: #fffcf6;
 
-  --shadow-soft: 0 18px 44px rgba(72, 47, 22, 0.08);
-  --shadow-card: 0 10px 28px rgba(72, 47, 22, 0.07);
+  --lux-black: #151311;
+  --lux-black-top: #23201c;
+  --lux-cream: #faf6ee;
+  --lux-pill-shadow: 0 10px 24px rgba(20, 16, 12, 0.16);
+
+  --shadow-soft: 0 18px 46px rgba(42, 31, 18, 0.08);
+  --shadow-card: 0 8px 26px rgba(42, 31, 18, 0.055);
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-pill: 999px;
 }
 
-/* ☁️ 흐림 (포근한 구름 & 오트밀 리넨) */
+/* ☁️ 흐림 (크림 종이 + 포근한 리넨 빛 번짐) */
 html[data-weather="cloudy"] {
-  --sky-top: #ecebe7;
-  --sky-mid: #e1dfd9;
-  --sky-bottom: #d5d2ca;
+  --sky-top: #f6f3ed;
+  --sky-mid: #efeae1;
+  --sky-bottom: #e7e0d4;
+  --bloom-a: rgba(255, 253, 249, 0.65);
+  --bloom-b: rgba(212, 202, 188, 0.34);
 
-  --surface: rgba(252, 251, 248, 0.8);
-  --surface-strong: rgba(254, 253, 250, 0.93);
-  --surface-subtle: rgba(232, 228, 221, 0.68);
-  --border: rgba(74, 65, 58, 0.14);
-  --border-strong: rgba(74, 65, 58, 0.26);
-
-  --ink: #262320;
-  --ink-muted: #544e48;
-  --ink-soft: #7a736c;
-
-  --accent: #735743;
-  --accent-deep: #523b2c;
-  --accent-soft: rgba(115, 87, 67, 0.12);
-  --accent-contrast: #fcfbf9;
-
-  --shadow-soft: 0 18px 44px rgba(42, 38, 34, 0.09);
-  --shadow-card: 0 10px 28px rgba(42, 38, 34, 0.07);
+  --accent: #7a5c46;
+  --accent-deep: #57402f;
+  --accent-soft: rgba(122, 92, 70, 0.11);
 }
 
-/* 🌧️ 비 (따뜻한 한지·스팀그레이 톤 유지 + 카툰 씬에 비·창가 불빛) */
+/* 🌧️ 비 (따뜻한 크림 종이 + 은은한 물빛·카페 램프 빛 번짐) */
 html[data-weather="rainy"] {
-  --sky-top: #e8eef2;
-  --sky-mid: #dde5ea;
-  --sky-bottom: #ece8e0;
+  --sky-top: #f4f3ef;
+  --sky-mid: #eaecef;
+  --sky-bottom: #e6e4de;
+  --bloom-a: rgba(176, 198, 216, 0.34);
+  --bloom-b: rgba(235, 186, 124, 0.24);
 
-  --surface: rgba(255, 253, 249, 0.84);
-  --surface-strong: rgba(255, 254, 251, 0.95);
-  --surface-subtle: rgba(232, 237, 240, 0.72);
-  --border: rgba(58, 76, 92, 0.14);
-  --border-strong: rgba(58, 76, 92, 0.26);
-
-  --ink: #222c35;
-  --ink-muted: #4b5966;
-  --ink-soft: #6f7e8c;
-
-  --accent: #b56528;
-  --accent-deep: #8d4b18;
-  --accent-soft: rgba(181, 101, 40, 0.12);
-  --accent-contrast: #fffcf7;
-
-  --shadow-soft: 0 18px 44px rgba(36, 52, 68, 0.09);
-  --shadow-card: 0 10px 28px rgba(36, 52, 68, 0.07);
+  --accent: #a65c24;
+  --accent-deep: #824416;
+  --accent-soft: rgba(166, 92, 36, 0.11);
 }
 
-/* ❄️ 눈 (겨울 서리빛 아이보리 하늘 & 시나몬 브라운 온기) */
+/* ❄️ 눈 (맑은 크림 종이 + 겨울 서리빛 은은한 글로우) */
 html[data-weather="snowy"] {
-  --sky-top: #e7eef6;
-  --sky-mid: #dae5f1;
-  --sky-bottom: #efeae2;
+  --sky-top: #f5f7fa;
+  --sky-mid: #edf1f6;
+  --sky-bottom: #efeae1;
+  --bloom-a: rgba(206, 224, 245, 0.44);
+  --bloom-b: rgba(255, 255, 255, 0.72);
 
-  --surface: rgba(255, 255, 255, 0.82);
-  --surface-strong: rgba(255, 255, 255, 0.94);
-  --surface-subtle: rgba(235, 242, 249, 0.74);
-  --border: rgba(68, 92, 118, 0.15);
-  --border-strong: rgba(68, 92, 118, 0.28);
-
-  --ink: #222c36;
-  --ink-muted: #4c5c6b;
-  --ink-soft: #6e8091;
-
-  --accent: #a65436;
-  --accent-deep: #803c23;
-  --accent-soft: rgba(166, 84, 54, 0.12);
-  --accent-contrast: #fffcf8;
-
-  --shadow-soft: 0 18px 44px rgba(45, 68, 92, 0.1);
-  --shadow-card: 0 10px 28px rgba(45, 68, 92, 0.08);
+  --accent: #9d5135;
+  --accent-deep: #7a3c24;
+  --accent-soft: rgba(157, 81, 53, 0.11);
 }
 
-/* 🌇 노을 · 저녁 (따뜻한 살구·라떼 크림 + 오븐 저녁 불빛) */
+/* 🌇 노을 · 저녁 (성수 크림 종이 + 따뜻한 살구·골든 아워 빛 번짐) */
 html[data-weather="sunset"] {
-  --sky-top: #f9ecdf;
-  --sky-mid: #f3decb;
-  --sky-bottom: #ebcfb7;
+  --sky-top: #faf1e7;
+  --sky-mid: #f4e4d4;
+  --sky-bottom: #edd6c0;
+  --bloom-a: rgba(246, 168, 108, 0.36);
+  --bloom-b: rgba(232, 134, 78, 0.2);
 
-  --surface: rgba(255, 251, 245, 0.82);
-  --surface-strong: rgba(255, 253, 249, 0.94);
-  --surface-subtle: rgba(247, 229, 211, 0.68);
-  --border: rgba(128, 74, 42, 0.15);
-  --border-strong: rgba(128, 74, 42, 0.27);
-
-  --ink: #2d1f16;
-  --ink-muted: #614737;
-  --ink-soft: #8a6c59;
-
-  --accent: #c45f26;
-  --accent-deep: #9b4515;
-  --accent-soft: rgba(196, 95, 38, 0.12);
-  --accent-contrast: #fffaf3;
-
-  --shadow-soft: 0 18px 44px rgba(92, 48, 24, 0.09);
-  --shadow-card: 0 10px 28px rgba(92, 48, 24, 0.07);
+  --accent: #b85822;
+  --accent-deep: #914115;
+  --accent-soft: rgba(184, 88, 34, 0.11);
 }
 
 /* Base Reset */
@@ -188,7 +147,11 @@ a {
 .sky-layer {
   position: absolute;
   inset: 0;
-  background: linear-gradient(165deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+  background:
+    radial-gradient(65% 52% at 86% 10%, var(--bloom-a) 0%, transparent 72%),
+    radial-gradient(58% 48% at 14% 78%, var(--bloom-b) 0%, transparent 74%),
+    radial-gradient(45% 40% at 50% 42%, rgba(255, 253, 246, 0.6) 0%, transparent 70%),
+    linear-gradient(165deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%);
   transition: background 0.9s ease;
 }
 
@@ -202,9 +165,12 @@ a {
 .paper-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.045;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.5) 0.5px, transparent 0.5px);
-  background-size: 14px 14px;
+  opacity: 0.075;
+  background-image:
+    radial-gradient(rgba(74, 54, 34, 0.65) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(128, 96, 64, 0.38) 0.5px, transparent 0.5px);
+  background-size: 16px 16px, 23px 23px;
+  background-position: 0 0, 7px 11px;
 }
 
 .container {
@@ -309,19 +275,27 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(21, 19, 17, 0.18);
   background: var(--surface-strong);
-  font-size: 0.84rem;
-  font-weight: 600;
+  color: var(--lux-black);
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 2px 10px rgba(21, 19, 17, 0.05);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .btn-pill:hover {
   transform: translateY(-1px);
-  border-color: var(--accent);
+  border-color: var(--lux-black);
+  box-shadow: 0 6px 16px rgba(21, 19, 17, 0.1);
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
 }
 
 /* Typography Helpers */
@@ -574,43 +548,71 @@ html[data-weather="snowy"] .cartoon-window-glow {
 }
 
 .btn-menu-trigger {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-contrast);
+  background: linear-gradient(180deg, var(--lux-black-top) 0%, var(--lux-black) 100%);
+  border-color: var(--lux-black);
+  color: var(--lux-cream);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 6px 16px rgba(21, 19, 17, 0.16);
 }
 
 .btn-menu-trigger:hover {
-  background: var(--accent-deep);
-  border-color: var(--accent-deep);
+  background: #2b2723;
+  border-color: #2b2723;
+  color: #ffffff;
 }
 
 .btn-menu-compact {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
+  gap: 9px;
+  padding: 13px 20px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 0.92rem;
+  border: 1px solid var(--lux-black);
+  background: linear-gradient(180deg, var(--lux-black-top) 0%, var(--lux-black) 100%);
+  color: var(--lux-cream);
+  font-size: 0.93rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 0 10px 22px var(--accent-soft);
-  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), var(--lux-pill-shadow);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.btn-menu-compact::after,
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 250, 240, 0.14) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-menu-compact:hover::after,
+.btn-primary:hover::after {
+  transform: translateX(110%);
 }
 
 .btn-menu-compact:hover {
   transform: translateY(-2px);
-  background: var(--accent-deep);
+  background: linear-gradient(180deg, #2e2925 0%, #191614 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 28px rgba(20, 16, 12, 0.22);
+}
+
+.btn-menu-compact:active {
+  transform: scale(0.97);
 }
 
 .btn-count-pill {
   font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 8px;
+  font-weight: 600;
+  padding: 2px 9px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(250, 246, 238, 0.15);
+  color: #f6ead7;
+  border: 1px solid rgba(250, 246, 238, 0.16);
 }
 
 .btn-menu-inline {
@@ -632,48 +634,61 @@ html[data-weather="snowy"] .cartoon-window-glow {
   font-size: 1.5rem;
 }
 
-/* CTA Buttons */
+/* CTA Buttons (모던 럭셔리 딥블랙 · 크림 고대비 알약형) */
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .btn-primary,
 .btn-secondary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
   border-radius: var(--radius-pill);
-  font-size: 0.93rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease, color 0.24s ease;
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  box-shadow: 0 10px 24px var(--accent-soft);
+  background: linear-gradient(180deg, var(--lux-black-top) 0%, var(--lux-black) 100%);
+  border-color: var(--lux-black);
+  color: var(--lux-cream);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--lux-pill-shadow);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: var(--accent-deep);
+  background: linear-gradient(180deg, #2e2925 0%, #191614 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 28px rgba(20, 16, 12, 0.22);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.97);
 }
 
 .btn-secondary {
-  background: var(--surface-strong);
-  border-color: var(--border-strong);
-  color: var(--ink);
+  background: #fffdf9;
+  border-color: rgba(21, 19, 17, 0.18);
+  color: var(--lux-black);
+  box-shadow: 0 4px 14px rgba(21, 19, 17, 0.06);
 }
 
 .btn-secondary:hover {
   transform: translateY(-2px);
-  border-color: var(--accent);
+  background: #ffffff;
+  border-color: var(--lux-black);
+  box-shadow: 0 10px 22px rgba(21, 19, 17, 0.11);
 }
 
 /* Hero Visual Frame */
@@ -1054,21 +1069,27 @@ html[data-weather="snowy"] .cartoon-window-glow {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--lux-black);
+  background: #fffdf9;
+  color: var(--lux-black);
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(21, 19, 17, 0.06);
+  transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
 }
 
 .btn-fortune:hover {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--lux-black);
+  color: var(--lux-cream);
   transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(21, 19, 17, 0.16);
+}
+
+.btn-fortune:active {
+  transform: scale(0.98);
 }
 
 /* Compact Top Menu Board (최상단 한눈에 보는 전체 메뉴판) */
@@ -1126,10 +1147,10 @@ html[data-weather="snowy"] .cartoon-window-glow {
 }
 
 .filter-tab {
-  padding: 6px 14px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface-strong);
+  border: 1px solid rgba(21, 19, 17, 0.15);
+  background: #fffdf9;
   color: var(--ink-muted);
   font-size: 0.82rem;
   font-weight: 600;
@@ -1138,14 +1159,15 @@ html[data-weather="snowy"] .cartoon-window-glow {
 }
 
 .filter-tab:hover {
-  border-color: var(--accent);
-  color: var(--ink);
+  border-color: var(--lux-black);
+  color: var(--lux-black);
 }
 
 .filter-tab.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--lux-black);
+  border-color: var(--lux-black);
+  color: var(--lux-cream);
+  box-shadow: 0 4px 12px rgba(21, 19, 17, 0.15);
 }
 
 /* All-in-one Price Menu Board (한눈에 보는 전체 메뉴 & 가격표) */
@@ -1463,27 +1485,34 @@ html[data-weather="snowy"] .cartoon-window-glow {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  padding: 11px 14px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(21, 19, 17, 0.16);
+  color: var(--lux-black);
+  font-size: 0.87rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(21, 19, 17, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dir-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent);
+  border-color: var(--lux-black);
+  box-shadow: 0 8px 18px rgba(21, 19, 17, 0.1);
+}
+
+.dir-btn:active {
+  transform: scale(0.97);
 }
 
 .dir-badge {
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   flex-shrink: 0;
 }
@@ -1491,24 +1520,30 @@ html[data-weather="snowy"] .cartoon-window-glow {
 .dir-naver .dir-badge { background: #03c75a; color: #fff; }
 .dir-kakao .dir-badge { background: #fee500; color: #191919; }
 .dir-insta .dir-badge { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); color: #fff; }
-.dir-call .dir-badge { background: var(--accent); color: var(--accent-contrast); }
+.dir-call .dir-badge { background: var(--lux-black); color: var(--lux-cream); }
 
 .btn-qr-wide {
   width: 100%;
-  padding: 13px 16px;
-  border-radius: var(--radius-md);
-  border: 1px dashed var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  padding: 13px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--lux-black);
+  background: linear-gradient(180deg, var(--lux-black-top) 0%, var(--lux-black) 100%);
+  color: var(--lux-cream);
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 20px rgba(21, 19, 17, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-qr-wide:hover {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  transform: translateY(-1px);
+  background: #2b2723;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 24px rgba(21, 19, 17, 0.2);
+}
+
+.btn-qr-wide:active {
+  transform: scale(0.98);
 }
 
 /* Footer */
@@ -1682,19 +1717,21 @@ html[data-weather="snowy"] .cartoon-window-glow {
 
 .qr-tab {
   flex: 1;
-  padding: 9px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(21, 19, 17, 0.16);
+  background: #fffdf9;
+  color: var(--ink-muted);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .qr-tab.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--lux-black);
+  border-color: var(--lux-black);
+  color: var(--lux-cream);
 }
 
 .qr-url-field {
