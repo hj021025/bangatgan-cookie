@@ -710,59 +710,44 @@ html[data-weather="snowy"] .cartoon-window-glow {
   word-break: keep-all;
 }
 
-/* Weather Info Strip (버튼 없는 순수 실시간 날씨 안내) */
-.weather-info-strip {
+/* 첫 화면 실용 영업·위치·날씨 요약 카드 */
+.quick-fact-card {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 8px;
   padding: 15px 18px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow: var(--shadow-card);
+  font-size: 0.85rem;
 }
 
-.weather-strip-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: var(--surface-subtle);
-  display: grid;
-  place-items: center;
-  font-size: 1.75rem;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.weather-strip-body {
-  min-width: 0;
-}
-
-.weather-strip-top {
+.quick-fact-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
-  font-size: 0.92rem;
+  line-height: 1.45;
+  word-break: keep-all;
 }
 
-.weather-strip-time {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 8px;
+.quick-fact-label {
+  flex-shrink: 0;
+  padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
-.weather-strip-metrics {
-  margin: 4px 0 0;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  word-break: keep-all;
+.quick-fact-sub {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
 }
 
 .btn-menu-trigger {
@@ -1238,76 +1223,97 @@ html[data-weather="snowy"] .cartoon-window-glow {
   color: var(--accent);
 }
 
-/* Cookie Fortune Ticket */
-.fortune-ticket {
+/* 선물세트 · 단체주문 실용 안내 카드 */
+.gift-info-ticket {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
   background: var(--surface-strong);
-  border: 1.5px dashed var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
   padding: 22px;
   box-shadow: var(--shadow-card);
 }
 
-.fortune-head h3 {
+.gift-ticket-head h3 {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 1.18rem;
 }
 
-.fortune-intro {
+.gift-ticket-desc {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--ink-muted);
+  line-height: 1.55;
   word-break: keep-all;
 }
 
-.fortune-result-chip {
-  padding: 10px 13px;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  color: var(--ink);
-  font-size: 0.84rem;
-  font-weight: 600;
-  border: 1px solid var(--border);
-  animation: popIn 0.32s ease;
+.gift-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-@keyframes popIn {
-  from { opacity: 0; transform: translateY(6px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.btn-fortune {
+.btn-gift-call,
+.btn-gift-insta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 18px;
+  padding: 10px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--lux-black);
-  background: #fffdf9;
-  color: var(--lux-black);
-  font-size: 0.88rem;
+  font-size: 0.81rem;
   font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(21, 19, 17, 0.06);
-  transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+  flex: 1;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-fortune:hover {
+.btn-gift-call {
   background: var(--lux-black);
   color: var(--lux-cream);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(21, 19, 17, 0.16);
+  border: 1px solid var(--lux-black);
 }
 
-.btn-fortune:active {
-  transform: scale(0.98);
+.btn-gift-call:hover {
+  transform: translateY(-1px);
+  background: #2b2723;
+}
+
+.btn-gift-insta {
+  background: #fffdf9;
+  color: var(--lux-black);
+  border: 1px solid rgba(21, 19, 17, 0.2);
+}
+
+.btn-gift-insta:hover {
+  transform: translateY(-1px);
+  border-color: var(--lux-black);
+}
+
+.footer-right-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-qr-link {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.footer-qr-link:hover {
+  border-color: var(--lux-black);
+  color: var(--lux-black);
 }
 
 /* Compact Top Menu Board (최상단 한눈에 보는 전체 메뉴판) */

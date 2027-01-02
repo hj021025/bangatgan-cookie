@@ -5,7 +5,6 @@ import {
   MENU_CATEGORIES,
   MENU_ITEMS,
   WEATHER_THEMES,
-  COOKIE_FORTUNES,
   mapWmoToTheme,
   getDailyRecommendation,
   getKstDateParts,
@@ -43,7 +42,6 @@ const state = {
   activeThemeId: "sunny",
   primaryPickId: null,
   activeFilter: "all",
-  lastFortuneIdx: -1,
   alleyIdx: 0,
   alleyExtraMode: false,
   outfitMode: "cold",
@@ -60,7 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderInstagramLive();
   initAlleyCharacters();
   bindMenuFilters();
-  bindFortuneTicket();
   bindModals();
   bindAddressCopy();
 
@@ -197,7 +194,6 @@ function applyTheme(themeId) {
 
   setText("weather-headline", theme.headline);
   setText("weather-subcopy", theme.subcopy);
-  setText("weather-icon", theme.icon);
   setText("cartoon-chip-icon", theme.icon);
 
   const curTemp = state.liveWeather && typeof state.liveWeather.temp === "number" ? state.liveWeather.temp : null;
@@ -212,12 +208,10 @@ function applyTheme(themeId) {
     const lw = state.liveWeather;
     const range =
       lw.minTemp !== null && lw.maxTemp !== null ? ` · 최저 ${lw.minTemp}° / 최고 ${lw.maxTemp}°` : "";
-    setText("weather-fetched-time", `${lw.fetchedAt} 기준`);
-    setText("weather-metrics", `${lw.koDesc} ${lw.temp}°C (체감 ${lw.feelsLike}°C · 습도 ${lw.humidity}%${range})`);
+    setText("weather-metrics", `${theme.icon} ${lw.koDesc} ${lw.temp}°C (체감 ${lw.feelsLike}°C · 습도 ${lw.humidity}%${range} · ${lw.fetchedAt} 기준)`);
     setText("cartoon-chip-text", `성남시 수정구 · ${lw.koDesc} ${lw.temp}°C`);
   } else if (state.liveWeather && state.liveWeather.offline) {
-    setText("weather-fetched-time", "시간대 감성 모드");
-    setText("weather-metrics", `현재 시각에 맞춘 '${theme.label}' 분위기로 보여드리고 있어요`);
+    setText("weather-metrics", `${theme.icon} 성남시 수정구 ${theme.label} 분위기`);
     setText("cartoon-chip-text", `성남시 수정구 · ${theme.label}`);
   }
 
@@ -401,9 +395,9 @@ function renderDailyRecommendation(themeId) {
   const pImg = document.getElementById("primary-pick-img");
   if (pImg) {
     pImg.src = primary.image || "./assets/hero-bakery.jpg";
-    pImg.alt = `${primary.name} - 방앗간쿠키집 오늘의 추천`;
+    pImg.alt = `${primary.name} - 메뉴 예시 이미지`;
   }
-  setText("primary-pick-badge", `${theme.icon} 오늘의 1순위 추천`);
+  setText("primary-pick-badge", primary.isRealPhoto ? "📷 매장 실제 사진" : `${theme.icon} 어울리는 추천 · 예시 이미지`);
   setText("primary-pick-category", primary.categoryLabel);
   setText("primary-pick-price", primary.priceText);
   setText("primary-pick-name", primary.name);
@@ -435,29 +429,7 @@ function renderDailyRecommendation(themeId) {
   }
 }
 
-function bindFortuneTicket() {
-  const btn = document.getElementById("draw-fortune-btn");
-  const output = document.getElementById("fortune-output");
-  const chip = document.getElementById("fortune-menu-chip");
-  if (!btn || !output || !chip) return;
-
-  btn.addEventListener("click", () => {
-    let idx = Math.floor(Math.random() * COOKIE_FORTUNES.length);
-    if (idx === state.lastFortuneIdx) {
-      idx = (idx + 1) % COOKIE_FORTUNES.length;
-    }
-    state.lastFortuneIdx = idx;
-    const picked = COOKIE_FORTUNES[idx];
-    const menu = MENU_ITEMS.find((m) => m.id === picked.menuId) || MENU_ITEMS[0];
-
-    output.innerHTML = `<strong>“${picked.title}”</strong><br/>${picked.message}`;
-    chip.classList.remove("hidden");
-    chip.innerHTML = `✨ 오늘의 쿠키 처방: <strong>${menu.name} (${menu.priceText})</strong> <span style="opacity:.75">· ${menu.pairing}</span>`;
-    chip.style.cursor = "pointer";
-    chip.onclick = () => openMenuModal(menu.id);
-    btn.innerHTML = `<span aria-hidden="true">↻</span><span>다른 쿠키 한 입 더 뽑기</span>`;
-  });
-}
+// 메뉴 필터 바인딩
 
 function bindMenuFilters() {
   const tabs = document.querySelectorAll(".filter-tab");
@@ -548,7 +520,7 @@ function openMenuModal(menuId) {
       img.alt = "";
     }
   }
-  setText("modal-menu-badge", item.isRealPhoto ? "📷 매장 실제 사진" : item.badge || item.categoryLabel);
+  setText("modal-menu-badge", item.isRealPhoto ? "📷 매장 실제 사진" : "연출 예시 이미지");
   setText("modal-menu-category", item.categoryLabel);
   setText("modal-menu-price", item.priceText);
   setText("modal-menu-title", item.name);
@@ -630,10 +602,8 @@ function bindModals() {
     if (el) el.addEventListener("click", openMenuBoardModal);
   });
 
-  ["open-qr-btn", "open-qr-btn-footer", "mobile-qr-btn"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener("click", openQrModal);
-  });
+  const qrBtn = document.getElementById("open-qr-btn");
+  if (qrBtn) qrBtn.addEventListener("click", openQrModal);
 
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
     btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
