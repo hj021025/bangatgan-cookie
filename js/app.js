@@ -30,7 +30,7 @@ const THEME_META_COLORS = {
 
 const PUBLISHED_SITE_URL = "https://bangatgan-cookie.bangatgan.workers.dev/";
 // 임시 날씨 체험용 (원래 실시간 기상으로 돌릴 때는 null로 변경; ?weather=rainy|snowy|sunny|cloudy|sunset 파라미터도 지원)
-const FORCE_PREVIEW_WEATHER = "rainy";
+const FORCE_PREVIEW_WEATHER = null;
 
 function getOverrideWeather() {
   const param = new URLSearchParams(location.search).get("weather");
